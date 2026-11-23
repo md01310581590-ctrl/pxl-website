@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('pxl_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Правовая информация — Pxl Studio</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <meta name="description" content="Правовые регламенты Pxl Studio в соответствии с законодательством РФ: 152-ФЗ, отчуждение исключительных прав, NDA, пользовательское соглашение." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              black: '#050505',
+              card: '#0c0d12',
+              border: 'rgba(255, 255, 255, 0.08)',
+              hoverBorder: 'rgba(255, 255, 255, 0.2)',
+              blue: '#010088',
+              electric: '#0038ff',
+              light: '#f4f4f5',
+              muted: '#8e8e93',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#050505] text-[#EDEDED] font-sans antialiased selection:bg-[#0038ff] selection:text-white relative overflow-x-hidden min-h-screen">
+
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[#0038ff] opacity-[0.06] blur-[140px] rounded-full"></div>
+  </div>
+
+  <!-- Navigation Header -->
+    <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#050505]/80 border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Logo with transparent PNG -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain transition-transform group-hover:scale-95 duration-200" />
+        <span class="font-semibold text-lg tracking-tight text-white">Pxl Studio</span>
+      </a>
+
+      <!-- Desktop Navigation links  -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-400">
+        <a href="solutions.html" class="hover:text-white transition-colors">Решения</a>
+        <a href="audience.html" class="hover:text-white transition-colors">Для кого</a>
+        <a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a>
+        <a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a>
+        <a href="trust.html" class="hover:text-white transition-colors">Гарантии</a>
+        <a href="research.html" class="hover:text-white transition-colors">Исследования</a>
+      </nav>
+
+      <!-- Right CTA Button -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle Button -->
+        <button onclick="toggleTheme()" class="theme-toggle-btn p-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-all flex items-center justify-center cursor-pointer shadow-sm" aria-label="Переключить тему" title="Переключить тему">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button onclick="openModal()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-white text-black hover:bg-neutral-200 transition-all active:scale-95">
+          Записаться на разбор
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-24">
+    
+    <!-- Hero Header -->
+    <div class="max-w-3xl mx-auto text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-neutral-300 mb-6">
+        <span>ЮРИДИЧЕСКАЯ БЕЗОПАСНОСТЬ И СООТВЕТСТВИЕ ЗАКОНОДАТЕЛЬСТВУ РФ</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-6">
+        Правовая информация
+      </h1>
+      <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+        Официальные правовые регламенты, условия обработки персональных данных, гарантии отчуждения исключительных прав и соглашение о неразглашении.
+      </p>
+    </div>
+
+    <!-- Quick Anchor Navigation Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-16 max-w-4xl mx-auto">
+      <a href="#privacy" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-[#0038ff] text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-[#0038ff] dark:hover:text-white transition-all">
+        152-ФЗ Конфиденциальность
+      </a>
+      <a href="#consent" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-[#0038ff] text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-[#0038ff] dark:hover:text-white transition-all">
+        Согласие субъекта
+      </a>
+      <a href="#terms" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-[#0038ff] text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-[#0038ff] dark:hover:text-white transition-all">
+        Оферта (ст. 437 ГК РФ)
+      </a>
+      <a href="#ip" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-emerald-500 text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-emerald-500 dark:hover:text-white transition-all">
+        Исключительные права
+      </a>
+      <a href="#nda" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-[#0038ff] text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-[#0038ff] dark:hover:text-white transition-all">
+        NDA и тайна
+      </a>
+      <a href="#requisites" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] hover:border-purple-500 text-xs font-mono text-slate-800 dark:text-neutral-300 hover:text-purple-500 dark:hover:text-white transition-all">
+        Реквизиты оператора
+      </a>
+    </div>
+
+    <!-- 5 Comprehensive Legal Sections Required by Russian Law -->
+    <div class="space-y-12 max-w-5xl mx-auto">
+      
+      <!-- 1. Privacy Policy (152-FZ) -->
+      <section id="privacy" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider font-semibold">Раздел 01</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.04] border border-blue-200 dark:border-white/[0.08] text-blue-800 dark:text-neutral-400 text-[10px] font-mono">152-ФЗ РФ</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Политика конфиденциальности и обработки персональных данных</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            Настоящая Политика конфиденциальности разработана в строгом соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок сбора, систематизации, накопления, хранения, уточнения, использования и защиты персональной информации пользователей веб-сайта и клиентов Pxl Studio.
+          </p>
+          <p>
+            <strong>1.1. Статус Оператора и правовые основания:</strong> Оператор обеспечивает полную конфиденциальность персональных данных и применяет комплексные организационные, технические и криптографические меры защиты для предотвращения несанкционированного доступа, уничтожения, изменения или распространения информации.
+          </p>
+          <p>
+            <strong>1.2. Перечень обрабатываемых персональных данных:</strong> Обработке подлежат только те данные, которые предоставляются пользователем осознанно и добровольно:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-neutral-400">
+            <li>Имя или псевдоним контактного лица;</li>
+            <li>Контактный номер телефона;</li>
+            <li>Идентификатор (username) в мессенджере Telegram или MAX;</li>
+            <li>Адрес электронной почты (e-mail);</li>
+            <li>Сфера и параметры бизнеса (категория товаров, текущий оборот, канал продаж);</li>
+            <li>Обезличенные технические данные, собираемые автоматически: файлы cookie, IP-адрес, тип браузера, операционная система, источник перехода (в соответствии с правилами веб-аналитики).</li>
+          </ul>
+          <p>
+            <strong>1.3. Локализация баз данных в РФ (ч. 5 ст. 18 152-ФЗ):</strong> Оператор гарантирует, что при сборе персональных данных граждан Российской Федерации запись, систематизация, накопление, хранение, уточнение (обновление, изменение) и извлечение данных осуществляются исключительно с использованием баз данных, находящихся на территории Российской Федерации (серверы в г. Москва и г. Санкт-Петербург).
+          </p>
+          <p>
+            <strong>1.4. Использование файлов Cookie и веб-аналитики:</strong> Сайт использует файлы cookie для корректного отображения интерактивных компонентов, сохранения настроек темной/светлой темы и сбора обезличенной аналитики посещаемости (Яндекс.Метрика). Пользователь вправе в любой момент отключить сохранение cookie в настройках своего интернет-браузера.
+          </p>
+          <p>
+            <strong>1.5. Сроки обработки и безопасность:</strong> Персональные данные хранятся не дольше, чем этого требуют цели обработки, и подлежат уничтожению либо обезличиванию по достижении целей или при получении отзыва согласия. Передача данных третьим лицам исключена, за исключением случаев, прямо предусмотренных действующим законодательством РФ.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Data Processing Consent -->
+      <section id="consent" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider font-semibold">Раздел 02</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.04] border border-blue-200 dark:border-white/[0.08] text-blue-800 dark:text-neutral-400 text-[10px] font-mono">Согласие субъекта</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Согласие на обработку персональных данных</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            Нажимая кнопку «Подтвердить запись», «Забронировать аудит», «Отправить и забрать отчет» или иные аналогичные кнопки в веб-формах сайта, субъект персональных данных подтверждает факт ознакомления с настоящим соглашением и дает свободное, осознанное и добровольное согласие Оператору на обработку своих данных.
+          </p>
+          <p>
+            <strong>2.1. Перечень действий с данными:</strong> Согласие дается на совершение следующих действий с использованием средств автоматизации или без таковых: сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (доступ внутри компании), обезличивание, блокирование, удаление и уничтожение.
+          </p>
+          <p>
+            <strong>2.2. Цели дачи согласия:</strong> Проведение архитектурного аудита каналов продаж, предоставление доступа к закрытым отчетам по рынку электронной коммерции, расчет возврата маржинальности, связь по вопросам внедрения суверенных IT-систем и согласование условий договоров подряда.
+          </p>
+          <p>
+            <strong>2.3. Порядок и сроки отзыва согласия (ст. 21 152-ФЗ):</strong> Настоящее согласие действует бессрочно с момента его предоставления. Субъект данных имеет право в любое время отозвать свое согласие путем направления письменного заявления либо электронного сообщения на официальный адрес электронной почты: <a href="mailto:legal@pxlstudio.ru" class="text-[#0038ff] underline font-mono">legal@pxlstudio.ru</a> с темой письма «Отзыв согласия на обработку персональных данных». Обработка данных прекращается, а персональные данные уничтожаются в срок, не превышающий 10 (десяти) рабочих дней с даты поступления обращения.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Terms of Use & Offer Disclaimer (Art. 437 Civil Code RF) -->
+      <section id="terms" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider font-semibold">Раздел 03</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.04] border border-blue-200 dark:border-white/[0.08] text-blue-800 dark:text-neutral-400 text-[10px] font-mono">ст. 437 ГК РФ</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Пользовательское соглашение и условия использования сервиса</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            Настоящее Пользовательское соглашение регулирует порядок использования материалов, программных модулей, калькуляторов и информационных сервисов веб-сайта Pxl Studio.
+          </p>
+          <p>
+            <strong>3.1. Информация не является публичной офертой:</strong> Вся информация, опубликованная на веб-сайте, включая описания архитектурных связок, калькуляторы окупаемости, ориентировочные сроки разработки и процентные показатели возврата маржи, носит исключительно справочно-ознакомительный характер и <strong>ни при каких условиях не является публичной офертой</strong>, определяемой положениями части 2 статьи 437 Гражданского кодекса Российской Федерации. Все взаимные обязательства, технические задания, SLA и стоимость работ согласовываются и закрепляются исключительно в индивидуальном двустороннем договоре подряда (разработки).
+          </p>
+          <p>
+            <strong>3.2. Расчетно-информационный характер моделей:</strong> Расчеты в интерактивном калькуляторе базируются на обобщенных средневзвешенных бенчмарках рынка электронной коммерции. Индивидуальный финансовый и технический результат зависит от сегмента товаров, логистики и структуры бизнеса Заказчика.
+          </p>
+          <p>
+            <strong>3.3. Интеллектуальная собственность студии:</strong> Тексты, структура сайта, концепции, графические схемы и логотипы являются интеллектуальной собственностью Pxl Studio и охраняются Частью IV Гражданского кодекса РФ. Их копирование, воспроизведение или компиляция без предварительного письменного согласия запрещены.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Intellectual Property Rights (100% Transfer) -->
+      <section id="ip" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-emerald-500 uppercase tracking-wider font-semibold">Раздел 04</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono">ст. 1285, 1296 ГК РФ</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Отчуждение исключительных прав на программный код</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            Ключевой архитектурный принцип Pxl Studio — создание полностью суверенных цифровых активов, принадлежащих Заказчику. Мы не работаем по модели закрытой аренды софта и не взимаем роялти с торгового оборота клиента.
+          </p>
+          <p>
+            <strong>4.1. Полное отчуждение исключительных прав:</strong> В соответствии со статьями 1285, 1296 и 1297 Гражданского кодекса РФ, при завершении каждого этапа разработки и подписании соответствующего двустороннего Акта приема-передачи, исключительные права на весь созданный программный код, базы данных, API-интеграции, конфигурационные файлы и дизайн переходят к Заказчику в объеме 100%.
+          </p>
+          <p>
+            <strong>4.2. Автономия и исходный код:</strong> Решение разворачивается непосредственно в облачной или локальной серверной инфраструктуре Заказчика. Заказчик получает закрытый Git-репозиторий с полной технической документацией и сохраняет безусловное право на самостоятельную эксплуатацию, доработку и привлечение любых сторонних инженеров без согласования с Pxl Studio.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Non-Disclosure Agreement (NDA) -->
+      <section id="nda" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider font-semibold">Раздел 05</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.04] border border-blue-200 dark:border-white/[0.08] text-blue-800 dark:text-neutral-400 text-[10px] font-mono">ФЗ-98 Коммерческая тайна</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Соглашение о неразглашении конфиденциальной информации (NDA)</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            Pxl Studio применяет строжайший режим конфиденциальности в соответствии с Федеральным законом от 29.07.2004 № 98-ФЗ «О коммерческой тайне» в отношении любых сведений, переданных клиентом на этапах предварительного аудита, кастдева или разработки.
+          </p>
+          <p>
+            <strong>5.1. Предмет коммерческой тайны:</strong> Любые данные об объемах продаж селлера, юнит-экономике, маржинальности позиций, структуре поставщиков, клиентских базах и внутренних бизнес-процессах признаются строго конфиденциальной информацией.
+          </p>
+          <p>
+            <strong>5.2. Порядок оформления:</strong> Двустороннее юридическое Соглашение о неразглашении (NDA) подписывается сторонами до передачи любых учетных доступов к кабинетам маркетплейсов или 1С/ERP. Обязательства по сохранению коммерческой тайны действуют бессрочно.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Legal Requisites & Operator Contacts -->
+      <section id="requisites" class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.08] shadow-xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
+          <span class="text-xs font-mono text-purple-600 dark:text-purple-400 uppercase tracking-wider font-semibold">Раздел 06</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-300 text-[10px] font-mono">Реквизиты оператора</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Реквизиты оператора и юридические контакты</h2>
+        <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed font-normal">
+          <p>
+            В соответствии со статьями 9, 18.1 и 21 Федерального закона № 152-ФЗ, официальные сведения об Операторе персональных данных и контактные каналы для юридически значимых сообщений:
+          </p>
+          
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] font-mono text-xs space-y-2">
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-slate-200 dark:border-white/[0.04]">
+              <span class="text-slate-500 dark:text-neutral-500">Оператор:</span>
+              <span class="font-semibold text-slate-900 dark:text-white">Индивидуальный предприниматель / ООО «Pxl Studio»</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-slate-200 dark:border-white/[0.04]">
+              <span class="text-slate-500 dark:text-neutral-500">ОГРНИП / ОГРН:</span>
+              <span class="font-semibold text-slate-900 dark:text-white">[Укажите ваш ОГРНИП / ОГРН]</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-slate-200 dark:border-white/[0.04]">
+              <span class="text-slate-500 dark:text-neutral-500">ИНН:</span>
+              <span class="font-semibold text-slate-900 dark:text-white">[Укажите ваш ИНН]</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-slate-200 dark:border-white/[0.04]">
+              <span class="text-slate-500 dark:text-neutral-500">Юрисдикция и серверы:</span>
+              <span class="font-semibold text-slate-900 dark:text-white">Российская Федерация (серверы в Москве / СПб)</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1 border-b border-slate-200 dark:border-white/[0.04]">
+              <span class="text-slate-500 dark:text-neutral-500">Email для юридических запросов и отзыва ПДн:</span>
+              <span class="font-semibold text-[#0038ff] dark:text-blue-400">legal@pxlstudio.ru</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between py-1">
+              <span class="text-slate-500 dark:text-neutral-500">Служба комплаенса и клиентского сервиса:</span>
+              <span class="font-semibold text-slate-900 dark:text-white">Пн – Пт: 10:00 – 19:00 (МСК)</span>
+            </div>
+          </div>
+
+          <p class="text-slate-500 dark:text-neutral-400 text-xs">
+            * Для актуализации или уточнения сведений об операторе в рамках заключаемого договора разработки обращайтесь к ведущему архитектору либо по адресу <a href="mailto:legal@pxlstudio.ru" class="text-[#0038ff] underline">legal@pxlstudio.ru</a>.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Unified Pre-Footer CTA -->
+  <section class="relative z-10 py-32 border-t border-white/[0.06] bg-[#050505] overflow-hidden text-center">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(0,56,255,0.08),transparent_70%)] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[#0038ff] mb-4 block font-mono">Следующий шаг</span>
+      <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 max-w-2xl mx-auto leading-tight">
+        Готовы вернуть контроль над своими продажами?
+      </h2>
+      <p class="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed mb-10">
+        Запишитесь на 20-минутный архитектурный аудит. Мы покажем конкретную схему запуска мини-маркетплейса под ваши показатели оборота.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openModal()" class="w-full sm:w-auto px-9 py-4 rounded-full bg-white text-black font-semibold text-base hover:bg-neutral-200 transition-all active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.15)]">
+          Забронировать слот на аудит
+        </button>
+        <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/[0.04] border border-white/[0.1] text-white font-medium text-base hover:bg-white/[0.08] hover:border-white/[0.2] transition-all flex items-center justify-center gap-2">
+          <span>Написать в Telegram</span>
+          <svg class="w-4 h-4 text-[#0038ff]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#050505] pt-20 pb-16 overflow-hidden">
+    <!-- Visible Background Watermark: Increased opacity to 0.045 so it is clearly visible -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[140px] md:text-[230px] font-extrabold text-white/[0.04] select-none pointer-events-none tracking-tighter whitespace-nowrap">
+      PXL STUDIO
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
+        
+        <div class="col-span-2 md:col-span-1 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain" />
+            <span class="font-bold text-lg tracking-tight text-white">Pxl Studio</span>
+          </div>
+          <p class="text-xs text-neutral-400 max-w-sm leading-relaxed">
+            Инженерная студия разработки собственных мини-маркетплейсов и автономных платформ прямых продаж.
+          </p>
+        </div>
+
+        <!-- 1. Навигация (Бот убран) -->
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Навигация</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="solutions.html" class="hover:text-white transition-colors">Решения</a></li>
+            <li><a href="audience.html" class="hover:text-white transition-colors">Для кого</a></li>
+            <li><a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a></li>
+            <li><a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a></li>
+            <li><a href="trust.html" class="hover:text-white transition-colors">Гарантии</a></li>
+            <li><a href="research.html" class="hover:text-white transition-colors">Исследования</a></li>
+          </ul>
+        </div>
+
+        <!-- 2. Экосистема -->
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Экосистема</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="ecosystem.html#pxldata" class="hover:text-white transition-colors">PxlData (Парсинг & ЛПР)</a></li>
+            <li><a href="ecosystem.html#academy" class="hover:text-white transition-colors">PxlAcademy (Курсы)</a></li>
+            <li><a href="ecosystem.html#partners" class="hover:text-white transition-colors">PxlPartners (Партнерам)</a></li>
+            <li><a href="ecosystem.html#venture" class="hover:text-white transition-colors">Венчурный раунд</a></li>
+          </ul>
+        </div>
+
+        <!-- 3. Правовая информация (Вынесена в отдельную колонку согласно законам РФ) -->
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Правовая информация</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="legal.html#privacy" class="hover:text-white transition-colors">Политика конфиденциальности (152-ФЗ)</a></li>
+            <li><a href="legal.html#consent" class="hover:text-white transition-colors">Согласие на обработку данных</a></li>
+            <li><a href="legal.html#terms" class="hover:text-white transition-colors">Пользовательское соглашение</a></li>
+            <li><a href="legal.html#ip" class="hover:text-white transition-colors">Отчуждение прав на код</a></li>
+            <li><a href="legal.html#nda" class="hover:text-white transition-colors">Соглашение о неразглашении (NDA)</a></li>
+          </ul>
+        </div>
+
+        <!-- 4. Контакты: Только "Забронировать аудит" + квадратные иконки TG и Бота -->
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Контакты</h4>
+          <div class="space-y-4">
+            <div>
+              <button onclick="openModal()" class="text-xs text-neutral-400 hover:text-white transition-colors text-left font-sans">
+                Забронировать аудит
+              </button>
+            </div>
+            
+            <!-- Minimalist Icon Buttons (Telegram & Bot) -->
+            <div class="flex items-center gap-2 pt-1">
+              <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-white/[0.2] hover:bg-white/[0.08] text-neutral-400 hover:text-white flex items-center justify-center transition-all group">
+                <svg class="w-4 h-4 text-[#0038ff] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                </svg>
+              </a>
+
+              <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Бот" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-white/[0.2] hover:bg-white/[0.08] text-neutral-400 hover:text-white flex items-center justify-center transition-all group">
+                <svg class="w-4 h-4 text-[#0038ff] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar: Only copyright (removed duplicate legal and telegram links per Photo 4) -->
+      <div class="pt-8 border-t border-white/[0.06] flex items-center justify-between text-xs text-neutral-500 font-mono">
+        <div>&copy; 2026 Pxl Studio. Экосистема суверенных e-com решений.</div>
+        <div class="text-[11px] text-slate-500 dark:text-neutral-500 text-center sm:text-right">Информация на сайте не является публичной офертой (ст. 437 ГК РФ). Персональные данные защищены 152-ФЗ.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Booking Form -->
+  <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-lg p-8 rounded-2xl bg-[#0c0d12] border border-white/[0.1] shadow-2xl relative transform scale-95 transition-transform duration-300" id="modal-card">
+      
+      <button onclick="closeModal()" class="absolute top-6 right-6 text-neutral-400 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#0038ff] mb-2 block font-mono">Архитектурный разбор</span>
+        <h3 class="text-2xl font-bold text-white tracking-tight mb-2">Забронировать аудит воронки</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          20 минут диалога с ведущим архитектором студии. Без спама и шаблонных предложений.
+        </p>
+      </div>
+
+      <form id="audit-form" onsubmit="submitForm(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Ваше имя</label>
+          <input type="text" required placeholder="Константин" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0038ff] transition-colors" />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Telegram или телефон</label>
+          <input type="text" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0038ff] transition-colors" />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Ваш сегмент бизнеса</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-[#0c0d12] border border-white/[0.1] text-sm text-white focus:outline-none focus:border-[#0038ff] transition-colors">
+            <option value="seller">Селлер маркетплейсов (Wildberries / Ozon)</option>
+            <option value="b2b">B2B производитель / Оптовый поставщик</option>
+            <option value="d2c">D2C бренд / Онлайн-ритейл</option>
+            <option value="other">Другой бизнес</option>
+          </select>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-all active:scale-95">
+            Подтвердить запись
+          </button>
+        </div>
+
+        <div class="text-[11px] text-center text-neutral-500">
+          Конфиденциальность гарантируется соглашением о неразглашении (NDA).
+        </div>
+        <div class="text-[11px] text-center text-slate-500 dark:text-neutral-400 mt-2.5 leading-tight">
+          Нажимая кнопку «Подтвердить запись», вы соглашаетесь с <a href="legal.html" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">Политикой конфиденциальности</a> и даете <a href="legal.html#consent" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">согласие на обработку персональных данных (152-ФЗ)</a>.
+        </div>
+      </form>
+
+      <div id="form-success" class="hidden text-center py-8 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">
+          ✓
+        </div>
+        <h4 class="text-lg font-bold text-white">Заявка принята</h4>
+        <p class="text-xs text-neutral-400 max-w-xs mx-auto">
+          Архитектор свяжется с вами в Telegram в течение 2 часов в рабочее время для согласования слота встречи.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
