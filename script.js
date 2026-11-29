@@ -43,7 +43,7 @@ function updateThemeToggleUI() {
 
 // Immediate theme execution to ensure perfect sync
 applyTheme(getInitialTheme());
-document.addEventListener('DOMContentLoaded', updateThemeToggleUI);
+onDomReady(updateThemeToggleUI);
 
 
 
@@ -212,10 +212,60 @@ function updateFeeButtons(fee) {
   });
 }
 
-// 4. Modal Dialog Controls (Universal)
-function openModal() {
+// 4. Modal Dialog Controls (Universal with Dynamic Mode: Audit vs Invest)
+let currentModalMode = 'audit';
+
+function openModal(mode = 'audit') {
+  currentModalMode = mode;
   const modal = document.getElementById('booking-modal') || document.getElementById('contact-modal');
   const modalCard = document.getElementById('modal-card');
+  
+  const badgeEl = document.getElementById('modal-badge');
+  const titleEl = document.getElementById('modal-title');
+  const descEl = document.getElementById('modal-desc');
+  const submitBtn = document.getElementById('modal-submit-btn');
+  const nameLabel = document.getElementById('modal-name-label');
+  const nameInput = document.getElementById('modal-name-input');
+  const contactLabel = document.getElementById('modal-contact-label');
+  const contactInput = document.getElementById('modal-contact-input');
+  const segmentSelect = document.getElementById('modal-segment-select');
+
+  if (mode === 'invest' || mode === 'venture') {
+    if (badgeEl) badgeEl.textContent = 'Венчурный раунд // Investor Relations';
+    if (titleEl) titleEl.textContent = 'Связаться по инвестициям';
+    if (descEl) descEl.textContent = 'Запрос инвестиционного меморандума, финансовой модели и условий участия в раунде (Pre-Seed / Seed) холдинга Pxl.';
+    if (nameLabel) nameLabel.textContent = 'Ваше имя / Фонд';
+    if (nameInput) nameInput.placeholder = 'Константин (Инвестор / Фонд)';
+    if (contactLabel) contactLabel.textContent = 'Telegram или Email для отправки Data Room';
+    if (contactInput) contactInput.placeholder = '@username или investor@fund.vc';
+    if (submitBtn) submitBtn.textContent = 'Запросить материалы раунда →';
+    if (segmentSelect) {
+      segmentSelect.innerHTML = `
+        <option value="Венчурный фонд / Family Office">Венчурный фонд / Family Office</option>
+        <option value="Бизнес-ангел / Частный инвестор">Бизнес-ангел / Частный инвестор</option>
+        <option value="Стратегический партнер">Стратегический партнер</option>
+        <option value="Другой формат инвестиций">Другой формат инвестиций</option>
+      `;
+    }
+  } else {
+    if (badgeEl) badgeEl.textContent = 'Архитектурный разбор';
+    if (titleEl) titleEl.textContent = 'Забронировать аудит воронки';
+    if (descEl) descEl.textContent = '20 минут диалога с ведущим архитектором студии. Без спама и шаблонных предложений.';
+    if (nameLabel) nameLabel.textContent = 'Ваше имя';
+    if (nameInput) nameInput.placeholder = 'Константин';
+    if (contactLabel) contactLabel.textContent = 'Telegram или телефон';
+    if (contactInput) contactInput.placeholder = '@username или +7 (999) 000-00-00';
+    if (submitBtn) submitBtn.textContent = 'Подтвердить запись';
+    if (segmentSelect) {
+      segmentSelect.innerHTML = `
+        <option value="Селлер маркетплейсов (Wildberries / Ozon)">Селлер маркетплейсов (Wildberries / Ozon)</option>
+        <option value="B2B производитель / Оптовый поставщик">B2B производитель / Оптовый поставщик</option>
+        <option value="D2C бренд / Онлайн-ритейл">D2C бренд / Онлайн-ритейл</option>
+        <option value="Другой бизнес">Другой бизнес</option>
+      `;
+    }
+  }
+
   if (modal) {
     modal.classList.remove('opacity-0', 'pointer-events-none', 'hidden');
     modal.classList.add('opacity-100', 'pointer-events-auto');
@@ -255,6 +305,45 @@ function submitForm(e) {
   const form = document.getElementById('audit-form') || document.getElementById('lead-form');
   const success = document.getElementById('form-success');
   
+  if (form) {
+    const inputs = form.querySelectorAll('input, select');
+    const name = inputs[0] ? inputs[0].value.trim() : '';
+    const contact = inputs[1] ? inputs[1].value.trim() : '';
+    const segment = inputs[2] ? inputs[2].value.trim() : '';
+    const isInvest = currentModalMode === 'invest' || currentModalMode === 'venture';
+
+    // Direct dispatch to Telegram Bot API
+    try {
+      const botToken = '8858343695:AAEfnHAARQIIL2YnPhZUbr-wIZqVnjrf4ps';
+      const adminChatId = '1850174341';
+      const title = isInvest
+        ? '💎 НОВАЯ ИНВЕСТИЦИОННАЯ ЗАЯВКА (ВЕНЧУРНЫЙ РАУНД)'
+        : '⚡ НОВАЯ ЗАЯВКА НА АУДИТ ВОРОНКИ (PXL STUDIO)';
+
+      const lines = [
+        `<b>${title}</b>`,
+        '',
+        `<b>Имя / Организация:</b> ${name || 'Не указано'}`,
+        `<b>Контакт:</b> ${contact || 'Не указан'}`,
+        `<b>Категория:</b> ${segment || 'Не указано'}`,
+        `<b>Страница:</b> ${window.location.pathname.split('/').pop() || 'ecosystem.html'}`,
+        `<b>Время:</b> ${new Date().toLocaleString('ru-RU')}`
+      ];
+
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: adminChatId,
+          text: lines.join('\n'),
+          parse_mode: 'HTML'
+        })
+      }).catch(err => console.error('Telegram lead alert error:', err));
+    } catch (err) {
+      console.error('Lead dispatch error:', err);
+    }
+  }
+
   if (form && success) {
     form.classList.add('hidden');
     success.classList.remove('hidden');
@@ -273,7 +362,7 @@ function handleFormSubmit(e) {
 }
 
 // Initialize on DOM load
-document.addEventListener('DOMContentLoaded', () => {
+onDomReady(() => {
   const calcRev = document.getElementById('calc-rev');
   if (calcRev) {
     calcRev.addEventListener('input', (e) => {
@@ -570,6 +659,8 @@ function updateSurveyUI() {
 function finishSurveyForm() {
   const contactInput = document.getElementById('survey-contact');
   const consentCheckbox = document.getElementById('survey-call-consent');
+  const pdConsent = document.getElementById('survey-pd-consent');
+  const pdErr = document.getElementById('pd-error-msg');
   const triedInput = document.getElementById('survey-tried-tools');
   const errEl = document.getElementById('contact-error-msg');
 
@@ -583,6 +674,13 @@ function finishSurveyForm() {
     }
     return;
   }
+
+  if (pdConsent && !pdConsent.checked) {
+    if (pdErr) pdErr.classList.remove('hidden');
+    pdConsent.focus();
+    return;
+  }
+  if (pdErr) pdErr.classList.add('hidden');
 
   // Valid contact
   if (errEl) errEl.classList.add('hidden');
@@ -605,6 +703,32 @@ function finishSurveyForm() {
   if (success) success.classList.remove('hidden');
 }
 
+// Dynamic Real-Time Survey Counter (Base 58 + increments with each completed survey)
+const SURVEY_BASE_COUNT = 58;
+
+function getSurveyCount() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('pxl_survey_responses') || '[]');
+    const extra = Array.isArray(stored) ? stored.length : 0;
+    return SURVEY_BASE_COUNT + extra;
+  } catch (e) {
+    return SURVEY_BASE_COUNT;
+  }
+}
+
+function updateSurveyCounterUI(animate = false) {
+  const el = document.getElementById('survey-counter');
+  if (!el) return;
+  const count = getSurveyCount();
+  el.textContent = count;
+  if (animate) {
+    el.classList.add('scale-125', 'text-emerald-500', 'dark:text-emerald-400');
+    setTimeout(() => {
+      el.classList.remove('scale-125', 'text-emerald-500', 'dark:text-emerald-400');
+    }, 800);
+  }
+}
+
 // Storage & Webhook Dispatcher
 function submitSurveyData(payload) {
   const record = {
@@ -618,12 +742,57 @@ function submitSurveyData(payload) {
     const existing = JSON.parse(localStorage.getItem('pxl_survey_responses') || '[]');
     existing.push(record);
     localStorage.setItem('pxl_survey_responses', JSON.stringify(existing));
+    updateSurveyCounterUI(true);
   } catch (e) {
     console.error('LocalStorage save error:', e);
   }
 
   // 2. Structured console log
-  console.log('✅ Новая анкета селлера (Pxl Studio CustDev):', record);
+  console.log('Новая анкета селлера (Pxl Studio CustDev):', record);
+
+  // 3. Instant direct dispatch to Telegram Bot
+  try {
+    const botToken = '8858343695:AAEfnHAARQIIL2YnPhZUbr-wIZqVnjrf4ps';
+    const adminChatId = '1850174341';
+    const rawZones = payload.processZones || payload.problems;
+    const problemsList = Array.isArray(rawZones) && rawZones.length
+      ? rawZones.join(', ')
+      : (rawZones || 'Не указано');
+    const costVal = payload.costImpact || payload.cost || 'Не указано';
+    const problemDesc = payload.problemText || payload.painDescription || 'Не заполнено';
+    const revenueVal = payload.revenueTier || 'Не указан';
+    const triedVal = payload.triedTools || 'Не указано';
+    
+    const lines = [
+      '📋 <b>НОВАЯ АНКЕТА ИЗ ОПРОСА CUSTDEV (САЙТ PXL STUDIO)</b>',
+      '',
+      '<b>Контакт клиента:</b> ' + (payload.contact || 'Не указан'),
+      '<b>Оборот бизнеса в месяц:</b> ' + revenueVal,
+      '<b>Оценка потерь маржи:</b> ' + costVal,
+      '<b>Зоны рутины и потерь:</b> ' + problemsList,
+      '<b>Описание задачи / проблемы:</b> ' + problemDesc,
+      '<b>Что пробовали ранее:</b> ' + triedVal,
+      '<b>Готовность к 20-мин созвону:</b> ' + (payload.callConsent ? 'Да (согласен на разбор)' : 'Нет (только за бонусом)'),
+      '<b>ID анкеты:</b> ' + record.id,
+      '<b>Дата отправки:</b> ' + new Date().toLocaleString('ru-RU')
+    ];
+
+    fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: adminChatId,
+        text: lines.join('\n'),
+        parse_mode: 'HTML'
+      })
+    }).then(res => res.json()).then(resData => {
+      console.log('Telegram lead alert status:', resData.ok ? 'Sent successfully' : resData);
+    }).catch(err => {
+      console.error('Telegram lead alert fetch failed:', err);
+    });
+  } catch (err) {
+    console.error('Dispatch error:', err);
+  }
 }
 
 // Global console helper
@@ -633,21 +802,55 @@ window.getPxlSurveyResponses = function() {
   return data;
 };
 
-// Viral Link Sharing
+// Viral Link Sharing & Deep-Linking to Survey
 function shareSurveyLink(btn) {
-  const url = window.location.origin + window.location.pathname + '#survey';
-  navigator.clipboard.writeText(url).then(() => {
+  let url = 'https://pxlstudio.ru/#survey';
+  try {
+    if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
+      const cleanPath = window.location.pathname.replace(/\/index\.html$/, '');
+      url = window.location.origin + cleanPath + '/#survey';
+    }
+  } catch (e) {}
+
+  function copyViaPrompt() {
+    prompt('Скопируйте ссылку на опрос:', url);
+  }
+
+  function setCopiedState() {
     if (btn) {
       const originalText = btn.innerHTML;
-      btn.innerHTML = `<span class="text-emerald-500 dark:text-emerald-400 font-bold">✓ Ссылка скопирована в буфер!</span>`;
+      btn.innerHTML = '<span>Ссылка скопирована!</span> <span class="text-emerald-500 font-bold">✓</span>';
+      btn.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
       setTimeout(() => {
         btn.innerHTML = originalText;
-      }, 3000);
+        btn.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+      }, 2500);
     }
-  }).catch(() => {
-    prompt('Скопируйте ссылку на исследование:', url);
-  });
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url)
+      .then(setCopiedState)
+      .catch(() => copyViaPrompt());
+  } else {
+    copyViaPrompt();
+  }
 }
+
+function checkSurveyDeepLink() {
+  const hash = (window.location.hash || '').toLowerCase();
+  if (hash === '#survey' || hash === '#quiz' || hash === '#research') {
+    const surveySection = document.getElementById('survey');
+    if (surveySection) {
+      surveySection.scrollIntoView({ behavior: 'smooth' });
+    }
+    setTimeout(() => {
+      openCustdevModal();
+    }, 450);
+  }
+}
+
+window.addEventListener('hashchange', checkSurveyDeepLink);
 
 // Global click outside and ESC listeners
 document.addEventListener('keydown', (e) => {
@@ -771,13 +974,21 @@ function tickRandomSolariCell() {
 
 // 4. Ambient Floating Glow Backgrounds
 function initAmbientGlows() {
-  const glows = document.querySelectorAll('.blur-\[120px\], .blur-\[130px\], .blur-\[140px\], .blur-\[150px\]');
-  glows.forEach(g => g.classList.add('ambient-glow'));
+  try {
+    const glows = document.querySelectorAll('[class*="blur-"]');
+    glows.forEach(g => {
+      if (/blur-\[(120|130|140|150)px\]/.test(g.className)) {
+        g.classList.add('ambient-glow');
+      }
+    });
+  } catch (e) {
+    console.warn('initAmbientGlows warning:', e);
+  }
 }
 
 // Initialize on DOM ready
 
-// 5. Rolling Metric Counters (Animation from 0 to Target)
+// 5. Digital Odometer / Rolling Number Counter (Photo 2 Fix)
 function initHeroCounterMetrics() {
   const board = document.getElementById('hero-metrics-board');
   if (!board) return;
@@ -785,37 +996,31 @@ function initHeroCounterMetrics() {
   const metrics = board.querySelectorAll('.counter-metric');
   if (!metrics.length) return;
 
-  let hasAnimated = false;
+  let animFrameId = null;
 
-  function runCounters() {
-    if (hasAnimated) return;
-    hasAnimated = true;
+  function runRollingCounters() {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
 
-    metrics.forEach(el => el.classList.add('counting'));
-
-    const duration = 1800; // 1.8 seconds smooth rollout
+    const duration = 2000; // 2 seconds of smooth rolling
     const startTime = performance.now();
+    const digitReel = [0, 8, 3, 7, 2, 9, 4, 1, 6, 5, 0];
 
-    // Random spin digits for 0% commission
-    const zeroSpinDigits = [0, 4, 9, 2, 8, 3, 1, 0];
-
-    function update(now) {
+    function step(now) {
       const elapsed = now - startTime;
       const rawProgress = Math.min(elapsed / duration, 1);
-      // Ease out expo: snappy start, smooth decelerating landing
-      const easeProgress = rawProgress === 1 ? 1 : 1 - Math.pow(2, -10 * rawProgress);
+      // Quartic ease out: fast exciting spin at start, mechanical deceleration at finish
+      const easeProgress = 1 - Math.pow(1 - rawProgress, 4);
 
-      metrics.forEach(el => {
+      metrics.forEach((el, i) => {
         const target = parseFloat(el.getAttribute('data-target') || '0');
         const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
         const suffix = el.getAttribute('data-suffix') || '';
         const spinZero = el.getAttribute('data-spin-zero') === 'true';
 
         if (spinZero) {
-          if (rawProgress < 0.85) {
-            // Rapid reel spin through digits before settling to 0
-            const stepIdx = Math.floor(rawProgress * 20) % zeroSpinDigits.length;
-            el.innerText = `${zeroSpinDigits[stepIdx]}${suffix}`;
+          if (rawProgress < 0.88) {
+            const stepIdx = Math.floor(rawProgress * 28 + i * 3) % digitReel.length;
+            el.innerText = `${digitReel[stepIdx]}${suffix}`;
           } else {
             el.innerText = `0${suffix}`;
           }
@@ -826,51 +1031,46 @@ function initHeroCounterMetrics() {
       });
 
       if (rawProgress < 1) {
-        requestAnimationFrame(update);
+        animFrameId = requestAnimationFrame(step);
       } else {
-        // Guarantee exact target figures at the end
         metrics.forEach(el => {
           const target = parseFloat(el.getAttribute('data-target') || '0');
           const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
           const suffix = el.getAttribute('data-suffix') || '';
           el.innerText = `${target.toFixed(decimals)}${suffix}`;
-          el.classList.remove('counting');
         });
       }
     }
 
-    requestAnimationFrame(update);
+    animFrameId = requestAnimationFrame(step);
   }
 
-  // Trigger on scroll or immediate if in view
+  let hasRun = false;
+  function triggerOnce() {
+    if (hasRun) return;
+    hasRun = true;
+    runRollingCounters();
+  }
+
+  // Trigger on load with slight delay
+  setTimeout(triggerOnce, 300);
+
+  // Re-run on scroll into view
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          runCounters();
+          triggerOnce();
           observer.unobserve(board);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.15 });
 
     observer.observe(board);
-  } else {
-    runCounters();
   }
 
-  // Immediate check in case already visible on initial load
-  setTimeout(() => {
-    const rect = board.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      runCounters();
-    }
-  }, 100);
-
-  // Optional: re-spin on click for playful tactile feel
-  board.addEventListener('click', () => {
-    hasAnimated = false;
-    runCounters();
-  });
+  // Re-run on click for tactile feel
+  board.addEventListener('click', runRollingCounters);
 }
 
 
@@ -923,11 +1123,188 @@ function initCookieConsent() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initScrollReveal();
-  initSpotlightHover();
-  initLiveSolariTicker();
-  initAmbientGlows();
-  initHeroCounterMetrics();
-  initCookieConsent();
+// 7. Comprehensive Mobile Navigation System (Hamburger Drawer)
+function toggleMobileMenu() {
+  const menu = document.getElementById('pxl-mobile-menu');
+  const btn = document.getElementById('pxl-mobile-menu-btn');
+  if (!menu || !btn) return;
+
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    closeMobileMenu();
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('active');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflowY = 'hidden';
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('pxl-mobile-menu');
+  const btn = document.getElementById('pxl-mobile-menu-btn');
+  if (menu) menu.classList.remove('open');
+  if (btn) {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  document.body.style.overflowY = '';
+}
+
+window.toggleMobileMenu = toggleMobileMenu;
+window.closeMobileMenu = closeMobileMenu;
+
+function initMobileNavigation() {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  header.classList.add('relative');
+
+  const actionsContainer = header.querySelector('.flex.items-center.gap-3');
+  if (!actionsContainer) return;
+
+  // 1. Create Hamburger Button if not present
+  if (!document.getElementById('pxl-mobile-menu-btn')) {
+    const btn = document.createElement('button');
+    btn.id = 'pxl-mobile-menu-btn';
+    btn.className = 'md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-full border border-slate-300 dark:border-white/[0.1] bg-slate-100 dark:bg-white/[0.04] text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-all p-2 focus:outline-none cursor-pointer';
+    btn.setAttribute('aria-label', 'РњРµРЅСЋ РЅР°РІРёРіР°С†РёРё');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = `
+      <span class="pxl-hamburger-line"></span>
+      <span class="pxl-hamburger-line my-1"></span>
+      <span class="pxl-hamburger-line"></span>
+    `;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileMenu();
+    });
+    actionsContainer.appendChild(btn);
+  }
+
+  // 2. Create Mobile Drawer Overlay if not present
+  if (!document.getElementById('pxl-mobile-menu')) {
+    const menu = document.createElement('div');
+    menu.id = 'pxl-mobile-menu';
+
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+
+    const links = [
+      { name: 'Решения', href: 'solutions.html', num: '01' },
+      { name: 'Тарифы и окупаемость', href: 'pricing.html', num: '02' },
+      { name: 'Для кого', href: 'audience.html', num: '03' },
+      { name: 'Калькулятор маржи', href: 'calculator.html', num: '04' },
+      { name: 'Экосистема Pxl', href: 'ecosystem.html', num: '05' },
+      { name: 'Гарантии и сравнение', href: 'trust.html', num: '06' },
+      { name: 'Исследования болей', href: 'research.html', num: '07' },
+      { name: 'Правовая база (152-ФЗ)', href: 'legal.html', num: '08' }
+    ];
+
+    const linksHtml = links.map(item => {
+      const isActive = currentPath === item.href;
+      return `
+        <a href="${item.href}" class="pxl-mobile-link ${isActive ? 'active' : ''}">
+          <span class="font-medium">${item.name}</span>
+          <span class="text-[11px] font-mono opacity-60">${item.num}</span>
+        </a>
+      `;
+    }).join('');
+
+    menu.innerHTML = `
+      <div class="px-5 py-6 max-w-lg mx-auto flex flex-col gap-1.5 font-sans">
+        <div class="text-[10px] font-mono text-slate-500 dark:text-neutral-500 uppercase tracking-widest px-3 mb-1">Разделы платформы</div>
+        ${linksHtml}
+        <div class="my-3 border-t border-slate-200 dark:border-white/[0.08]"></div>
+        <div class="flex flex-col gap-2 pt-1">
+          <button onclick="closeMobileMenu(); openModal();" class="w-full py-3 rounded-xl bg-[#0038ff] hover:bg-blue-700 text-white font-semibold text-xs transition-all shadow-md text-center flex items-center justify-center gap-2 cursor-pointer">
+            <span>Обсудить запуск и смету</span>
+            <span>→</span>
+          </button>
+          <button onclick="closeMobileMenu(); openCustdevModal();" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-800 dark:text-white border border-slate-200 dark:border-white/[0.1] text-xs font-medium transition-all text-center flex items-center justify-center gap-2 cursor-pointer">
+            <span>Опрос селлеров (бонус в боте)</span>
+            <span>↗</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    header.appendChild(menu);
+  }
+
+  // Close on click outside
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('pxl-mobile-menu');
+    const btn = document.getElementById('pxl-mobile-menu-btn');
+    if (menu && menu.classList.contains('open')) {
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        closeMobileMenu();
+      }
+    }
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileMenu();
+  });
+
+  // Auto-close when resizing to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      closeMobileMenu();
+    }
+  });
+}
+
+// Bulletproof DOM ready helper (works in file:/// and http/https)
+function onDomReady(callback) {
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(callback, 10);
+  } else {
+    document.addEventListener('DOMContentLoaded', callback);
+  }
+}
+
+function initRevenueChartAnimation() {
+  const card = document.getElementById('revenue-chart-card');
+  if (!card) return;
+
+  const triggerAnim = () => {
+    card.classList.remove('chart-animated');
+    void card.offsetWidth; // force reflow for clean replay
+    card.classList.add('chart-animated');
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          triggerAnim();
+          observer.unobserve(card);
+        }
+      });
+    }, { threshold: 0.25 });
+    observer.observe(card);
+  } else {
+    setTimeout(triggerAnim, 300);
+  }
+
+  // Click card to replay animation
+  card.addEventListener('click', triggerAnim);
+}
+
+onDomReady(() => {
+  // Mobile navigation initialized across all pages
+  try { initMobileNavigation(); } catch (e) { console.error('Mobile nav error:', e); }
+  // Revenue chart animation
+  try { initRevenueChartAnimation(); } catch (e) { console.error('Chart anim error:', e); }
+  // Hero counters called first with guaranteed error shielding
+  try { initHeroCounterMetrics(); } catch (e) { console.error('Hero metrics counter error:', e); }
+  try { updateSurveyCounterUI(); } catch (e) {}
+  try { checkSurveyDeepLink(); } catch (e) {}
+  try { initScrollReveal(); } catch (e) { console.error('Scroll reveal error:', e); }
+  try { initSpotlightHover(); } catch (e) { console.error('Spotlight error:', e); }
+  try { initLiveSolariTicker(); } catch (e) { console.error('Solari ticker error:', e); }
+  try { initAmbientGlows(); } catch (e) { console.error('Ambient glow error:', e); }
+  try { initCookieConsent(); } catch (e) { console.error('Cookie error:', e); }
+  try { if (typeof updateThemeToggleUI === 'function') updateThemeToggleUI(); } catch (e) {}
 });

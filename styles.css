@@ -329,7 +329,7 @@ html:not(.dark) .divide-neutral-800 > * + * {
 }
 
 /* Typography in Light Mode */
-html:not(.dark) .text-white:not(.keep-white):not([class*="bg-[#0038ff]"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-red-"]):not(.bg-\[\#0038ff\] *):not(.bg-blue-600 *):not(button.bg-white.text-black):not(.active-tag) {
+html:not(.dark) .text-white:not(.keep-white):not(.bg-\[\#0038ff\]):not(.bg-blue-600):not(.bg-emerald-500):not(.bg-red-500):not(.bg-\[\#0038ff\] *):not(.bg-blue-600 *):not(button.bg-white.text-black):not(.active-tag) {
   color: #0f172a !important;
 }
 
@@ -337,7 +337,9 @@ html:not(.dark) .text-neutral-400 {
   color: #475569 !important;
 }
 
-html:not(.dark) .text-neutral-300 {
+html:not(.dark) .text-neutral-300,
+html:not(.dark) .text-neutral-200,
+html:not(.dark) .text-neutral-100 {
   color: #334155 !important;
 }
 
@@ -552,8 +554,13 @@ html:not(.dark) .floating-glass {
   border-color: #cbd5e1 !important;
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
-html:not(.dark) .floating-glass .text-white {
+html:not(.dark) .floating-glass .text-white:not(button):not(button *):not([class*="bg-[#0038ff]"]) {
   color: #0f172a !important;
+}
+html:not(.dark) .floating-glass button,
+html:not(.dark) .floating-glass button *,
+html:not(.dark) .floating-glass [class*="bg-[#0038ff]"] {
+  color: #ffffff !important;
 }
 html:not(.dark) .floating-glass .text-neutral-300,
 html:not(.dark) .floating-glass .text-neutral-400 {
@@ -756,21 +763,22 @@ button:active, a.rounded-full:active {
   transform: scaleY(0.7);
 }
 
-/* --- ROLLING METRIC COUNTERS --- */
+/* Mechanical Rolling / Odometer Numbers (No glow/shadow per request) */
 .counter-metric {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
   display: inline-block;
   min-width: 2.2ch;
-  transition: color 0.3s ease;
+  will-change: contents;
 }
 
-.counter-metric.counting {
-  text-shadow: 0 0 12px rgba(0, 56, 255, 0.25);
-}
-
+.counter-metric.rolling,
+.counter-metric.counting,
+html.dark .counter-metric.rolling,
 html.dark .counter-metric.counting {
-  text-shadow: 0 0 16px rgba(52, 211, 153, 0.3);
+  text-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 /* --- 152-FZ COOKIE CONSENT BANNER --- */
@@ -782,4 +790,452 @@ html.dark .counter-metric.counting {
 #pxl-cookie-banner.show {
   transform: translateY(0) !important;
   opacity: 1 !important;
+}
+
+
+/* --- GUARANTEED WHITE TEXT ON SOLID BLUE SURFACES ONLY --- */
+.keep-white,
+.keep-white *,
+.bg-\[\#0038ff\],
+.bg-\[\#0038ff\] *,
+button.bg-\[\#0038ff\],
+button.bg-\[\#0038ff\] *,
+a.bg-\[\#0038ff\],
+a.bg-\[\#0038ff\] * {
+  color: #ffffff !important;
+}
+
+
+
+
+/* --- CUSTDEV MODAL NEXT BUTTON CONTRAST FIX (PHOTOS 1-3) --- */
+#step1-next-btn,
+#step2-next-btn,
+#step3-next-btn {
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+}
+
+#step1-next-btn:disabled,
+#step2-next-btn:disabled,
+#step3-next-btn:disabled {
+  background-color: #cbd5e1 !important;
+  color: #64748b !important;
+  border: 1px solid #94a3b8 !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+
+html.dark #step1-next-btn:disabled,
+html.dark #step2-next-btn:disabled,
+html.dark #step3-next-btn:disabled {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#step1-next-btn:not(:disabled),
+#step2-next-btn:not(:disabled),
+#step3-next-btn:not(:disabled) {
+  background-color: #0038ff !important;
+  color: #ffffff !important;
+  border: 1px solid #0038ff !important;
+  box-shadow: 0 4px 14px rgba(0, 56, 255, 0.35) !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+html.dark #step1-next-btn:not(:disabled),
+html.dark #step2-next-btn:not(:disabled),
+html.dark #step3-next-btn:not(:disabled) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Footer Icon Buttons in Light Mode */
+html:not(.dark) footer .w-9.h-9 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0038ff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+html:not(.dark) footer .w-9.h-9:hover {
+  background-color: #eff6ff !important;
+  border-color: #0038ff !important;
+}
+
+
+/* ==========================================================================
+   SECTION 8: COMPREHENSIVE MOBILE RESPONSIVE SYSTEM & NAVIGATION
+   Optimized for iOS WebKit & Android Chrome (screens 320px - 768px)
+   ========================================================================== */
+
+/* 1. Global Viewport & Touch Optimization */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  /* Prevent background horizontal overflow wobble on mobile swipe */
+  body {
+    position: relative;
+    width: 100%;
+  }
+
+  /* GPU load reduction on mobile screens - prevents frame drops */
+  [class*="blur-[1"] {
+    filter: blur(25px) !important;
+    opacity: 0.08 !important;
+  }
+  
+  .spotlight::before {
+    display: none !important; /* Disable hover mouse tracking on touch */
+  }
+
+  /* Typography Fluid Scaling for Mobile */
+  h1, .text-5xl, .text-6xl, .text-7xl {
+    font-size: clamp(1.85rem, 6.8vw, 2.75rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.03em !important;
+  }
+  
+  h2, .text-4xl {
+    font-size: clamp(1.45rem, 5.2vw, 2rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  h3, .text-2xl, .text-3xl {
+    font-size: clamp(1.2rem, 4.2vw, 1.5rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Mobile Section Vertical Spacing & Card Padding */
+  section.py-32, section.py-28, section.py-24 {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .p-8, .p-10, .p-12, .p-14 {
+    padding: 1.25rem !important;
+  }
+
+  /* Hero metric indicators on mobile */
+  #hero-metrics-board {
+    gap: 1.25rem !important;
+    padding-top: 1.5rem !important;
+  }
+  #hero-metrics-board .text-3xl,
+  #hero-metrics-board .text-4xl {
+    font-size: 1.75rem !important;
+  }
+
+  /* Input fields: 16px minimum prevents iOS auto-zoom (exclude checkbox/radio/range) */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+
+  /* Touch targets minimum */
+  button, a.inline-flex, .tab-btn, .fee-option {
+    min-height: 42px;
+  }
+}
+
+/* 2. Mobile Navigation Drawer & Hamburger Animation */
+#pxl-mobile-menu-btn {
+  display: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 55;
+}
+
+@media (max-width: 767px) {
+  #pxl-mobile-menu-btn {
+    display: flex;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+  }
+  
+  /* Make header compact on smaller mobile (fits 360px+ cleanly) */
+  header .max-w-7xl {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    height: 3.75rem !important;
+  }
+
+  header a.group img {
+    height: 1.5rem !important;
+  }
+  header a.group span {
+    font-size: 0.95rem !important;
+  }
+
+  header .flex.items-center.gap-3 {
+    gap: 0.4rem !important;
+  }
+
+  header .theme-toggle-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+  }
+  
+  header button[onclick="openModal()"] {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 11px !important;
+    min-height: 34px !important;
+    white-space: nowrap !important;
+  }
+}
+
+.pxl-hamburger-line {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  transform-origin: center;
+}
+
+/* Dark mode lines */
+html.dark .pxl-hamburger-line {
+  background-color: #ffffff;
+}
+
+/* Light mode lines */
+html:not(.dark) .pxl-hamburger-line {
+  background-color: #050505;
+}
+
+/* Hamburger to X morphing */
+#pxl-mobile-menu-btn.active .pxl-hamburger-line:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+#pxl-mobile-menu-btn.active .pxl-hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+#pxl-mobile-menu-btn.active .pxl-hamburger-line:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Drawer Container */
+#pxl-mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 45;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  animation: pxlMenuSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-height: calc(100vh - 4.5rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.dark #pxl-mobile-menu {
+  background-color: rgba(5, 5, 5, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html:not(.dark) #pxl-mobile-menu {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#pxl-mobile-menu.open {
+  display: block;
+}
+
+@keyframes pxlMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Nav Links */
+.pxl-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+html.dark .pxl-mobile-link {
+  color: #a3a3a3;
+}
+html.dark .pxl-mobile-link:hover,
+html.dark .pxl-mobile-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+html.dark .pxl-mobile-link.active {
+  color: #3b82f6 !important;
+}
+
+html:not(.dark) .pxl-mobile-link {
+  color: #475569;
+}
+html:not(.dark) .pxl-mobile-link:hover,
+html:not(.dark) .pxl-mobile-link.active {
+  color: #0f172a;
+  background-color: rgba(0, 0, 0, 0.04);
+}
+html:not(.dark) .pxl-mobile-link.active {
+  color: #0038ff !important;
+}
+
+/* 3. Mobile Modal Responsive Shielding */
+@media (max-width: 640px) {
+  #booking-modal > div:last-child > div,
+  #custdev-modal > div:last-child > div,
+  #invest-modal > div:last-child > div {
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+    padding: 1.25rem 1rem !important;
+    margin: 0.5rem !important;
+    border-radius: 1.25rem !important;
+    width: calc(100% - 1rem) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modals close button touch target */
+  #booking-modal button[onclick*="closeModal"],
+  #custdev-modal button[onclick*="closeCustdevModal"],
+  #invest-modal button[onclick*="closeModal"] {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  /* Floating Bottom Survey Pill */
+  #floating-survey-pill {
+    bottom: 12px !important;
+    right: 12px !important;
+    font-size: 11px !important;
+    padding: 7px 12px !important;
+  }
+
+  /* Cookie Consent Banner on Mobile */
+  #pxl-cookie-banner {
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: calc(100% - 24px) !important;
+    transform: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+  }
+  
+  #pxl-cookie-banner.translate-y-24 {
+    transform: translateY(120px) !important;
+  }
+  #pxl-cookie-banner.show {
+    transform: translateY(0) !important;
+  }
+  #pxl-cookie-banner > div:last-child {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* Solari Board Mobile Fit */
+  .solari-cell {
+    width: 13px !important;
+    height: 20px !important;
+    font-size: 9px !important;
+  }
+  .solari-cell.space {
+    width: 6px !important;
+  }
+}
+
+
+/* ==========================================================================
+   SECTION 9: REVENUE CHART SVG ANIMATION (Photo 5)
+   ========================================================================== */
+.chart-line-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#revenue-chart-card.chart-animated .chart-line-draw {
+  stroke-dashoffset: 0;
+}
+
+.chart-area-fade {
+  opacity: 0;
+  transition: opacity 1.1s ease 0.45s;
+}
+
+#revenue-chart-card.chart-animated .chart-area-fade {
+  opacity: 1;
+}
+
+.chart-dot-pop {
+  opacity: 0;
+  transform: scale(0.3);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chart-dot-1 { transition-delay: 0.45s; }
+.chart-dot-2 { transition-delay: 0.85s; }
+.chart-dot-3 { transition-delay: 1.25s; }
+
+#revenue-chart-card.chart-animated .chart-dot-pop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.chart-tooltip-pop {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease 1.15s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.15s;
+}
+
+#revenue-chart-card.chart-animated .chart-tooltip-pop {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes chartPeakPulse {
+  0% { transform: scale(1); opacity: 0.65; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.chart-peak-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chartPeakPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }

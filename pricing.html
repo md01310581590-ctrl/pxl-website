@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('pxl_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тарифы и окупаемость — Pxl Studio</title>
+  <meta name="description" content="Прозрачные тарифы на разработку собственного мини-маркетплейса для селлеров WB и Ozon. Поэтапная оплата 40/30/30, таблица выгоды, схема работы и ответы на вопросы." />
+  
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              black: '#050505',
+              card: '#0c0d12',
+              border: 'rgba(255, 255, 255, 0.08)',
+              hoverBorder: 'rgba(255, 255, 255, 0.2)',
+              blue: '#010088',
+              electric: '#0038ff',
+              light: '#f4f4f5',
+              muted: '#8e8e93',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#050505] text-[#EDEDED] font-sans antialiased selection:bg-[#0038ff] selection:text-white relative overflow-x-hidden min-h-screen">
+
+  <!-- Ambient background glow -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[#0038ff] opacity-[0.06] blur-[140px] rounded-full"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#050505]/80 border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain transition-transform group-hover:scale-95 duration-200" />
+        <span class="font-semibold text-lg tracking-tight text-white">Pxl Studio</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+        <a href="solutions.html" class="hover:text-white transition-colors">Решения</a>
+        <a href="pricing.html" class="text-white transition-colors">Тарифы</a>
+        <a href="audience.html" class="hover:text-white transition-colors">Для кого</a>
+        <a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a>
+        <a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a>
+        <a href="trust.html" class="hover:text-white transition-colors">Гарантии</a>
+        <a href="research.html" class="hover:text-white transition-colors">Исследования</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTheme()" class="theme-toggle-btn p-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-all flex items-center justify-center cursor-pointer shadow-sm" aria-label="Переключить тему" title="Переключить тему">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button onclick="openModal()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-white text-black hover:bg-neutral-200 transition-all active:scale-95">
+          Записаться на разбор
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-14 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-neutral-300 mb-6">
+        <span>Фиксированная смета · Поэтапная оплата 40 / 30 / 30</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
+        Тарифы и окупаемость своего мини-маркетплейса
+      </h1>
+      <p class="text-neutral-400 text-base sm:text-lg leading-relaxed font-normal">
+        Вы платите один раз за создание собственного сайта с доставкой и оплатой СБП 0.4% — и навсегда перестаёте отдавать 25–35% с повторных заказов маркетплейсам.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards (3 Tiers) -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+      <!-- Tier 1: Start -->
+      <div class="p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] hover:border-white/[0.2] transition-all flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Тариф 01</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-neutral-300 text-[11px] font-mono">14 дней</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-2">Старт (MVP)</h2>
+          <p class="text-xs text-neutral-400 mb-6 leading-relaxed">
+            Быстрый запуск собственного сайта-магазина, чтобы начать собирать свою базу и принимать заказы без комиссии площадок.
+          </p>
+          <div class="pb-6 mb-6 border-b border-white/[0.06]">
+            <div class="text-3xl font-extrabold text-white font-mono">от 120 000 ₽</div>
+            <div class="text-[11px] text-neutral-500 mt-1">Разовая оплата · 0% комиссии с продаж</div>
+          </div>
+
+          <ul class="space-y-3 text-xs text-neutral-300 mb-8">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Адаптивный сайт-витрина под ваш бренд на вашем домене</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Каталог, фильтры, корзина и быстрое оформление заказа</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Подключение оплаты по СБП (ставка 0.4%) и картам</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Удобная выгрузка товаров из Excel / таблиц WB и Ozon</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Мгновенные уведомления о новых заказах в Telegram/почту</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>15 дней бесплатной техподдержки после старта</span></li>
+          </ul>
+        </div>
+        <button onclick="openModal()" class="w-full py-3.5 rounded-full bg-white/[0.06] border border-white/[0.12] hover:bg-white/[0.12] text-white text-xs font-semibold transition-all">
+          Выбрать тариф «Старт»
+        </button>
+      </div>
+
+      <!-- Tier 2: Business (Highlighted) -->
+      <div class="p-8 rounded-3xl bg-[#0c0d12] border-2 border-[#0038ff] shadow-[0_0_50px_rgba(0,56,255,0.18)] flex flex-col justify-between relative">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-[#0038ff] font-bold">Тариф 02 · Выбор селлеров</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#0038ff]/15 border border-[#0038ff]/30 text-blue-400 text-[11px] font-mono">21 день</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-2">Бизнес (Под ключ)</h2>
+          <p class="text-xs text-neutral-400 mb-6 leading-relaxed">
+            Полноценный автономный мини-маркетплейс со складом, расчётом доставки и системой возврата покупателей с WB/Ozon.
+          </p>
+          <div class="pb-6 mb-6 border-b border-white/[0.06]">
+            <div class="text-3xl font-extrabold text-white font-mono">от 240 000 ₽</div>
+            <div class="text-[11px] text-neutral-500 mt-1">Окупается за 1–2 месяца при обороте от 1 млн ₽</div>
+          </div>
+
+          <ul class="space-y-3 text-xs text-slate-700 dark:text-neutral-200 mb-8">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span><strong>Всё из тарифа «Старт»</strong> + индивидуальная структура под нишу</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Синхронизация цен и остатков с МойСклад или 1С</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Калькулятор доставки СДЭК / Boxberry / Почта России</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Онлайн-касса (54-ФЗ) и автоматическая отправка чеков</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Механика QR-моста в коробки (перевод клиентов с WB/Ozon)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Личный кабинет клиента, история заказов и бонусы за повторки</span></li>
+          </ul>
+        </div>
+        <button onclick="openModal()" class="w-full py-3.5 rounded-full bg-[#0038ff] hover:bg-blue-600 text-white text-xs font-semibold transition-all shadow-lg shadow-blue-500/25">
+          Обсудить запуск «Бизнес» →
+        </button>
+      </div>
+
+      <!-- Tier 3: Enterprise -->
+      <div class="p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] hover:border-white/[0.2] transition-all flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Тариф 03</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-neutral-300 text-[11px] font-mono">30–45 дней</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-2">Энтерпрайз / B2B</h2>
+          <p class="text-xs text-neutral-400 mb-6 leading-relaxed">
+            Для крупных брендов и производителей: розничная витрина + закрытый оптовый портал для дилеров и сложная интеграция с ERP.
+          </p>
+          <div class="pb-6 mb-6 border-b border-white/[0.06]">
+            <div class="text-3xl font-extrabold text-white font-mono">от 480 000 ₽</div>
+            <div class="text-[11px] text-neutral-500 mt-1">Индивидуальная архитектура и SLA-поддержка</div>
+          </div>
+
+          <ul class="space-y-3 text-xs text-neutral-300 mb-8">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span><strong>Всё из тарифа «Бизнес»</strong> + уникальный дизайн под гайдлайн</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Закрытый B2B-портал для оптовиков с тирными скидками</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Автоматическое выставление счетов, актов и накладных</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Глубокая двусторонняя интеграция с 1С:УТ / ERP / CRM</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Доп. мобильный канал в Telegram (при необходимости)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Полная передача исходного кода и базы на ваш сервер</span></li>
+          </ul>
+        </div>
+        <button onclick="openModal()" class="w-full py-3.5 rounded-full bg-white/[0.06] border border-white/[0.12] hover:bg-white/[0.12] text-white text-xs font-semibold transition-all">
+          Запросить расчёт «Энтерпрайз»
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Payment Stages & Guarantees Bar -->
+    <div class="mt-8 p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="flex items-start gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold shrink-0">40/30/30</span>
+        <div>
+          <div class="text-sm font-semibold text-white mb-1">Поэтапная оплата</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">40% при старте, 30% после показа готовой витрины с вашими товарами, 30% только после подключения доставки и запуска.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-xs font-bold shrink-0">СРОК</span>
+        <div>
+          <div class="text-sm font-semibold text-white mb-1">Гарантия срока в договоре</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">Фиксируем дату запуска и точную смету до старта работ. Никаких внезапных доплат в процессе разработки.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/[0.1] text-white font-mono text-xs font-bold shrink-0">100%</span>
+        <div>
+          <div class="text-sm font-semibold text-white mb-1">Полное владение активом</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">Сайт, исходный код, домен и вся база покупателей принадлежат только вам — без абонентской платы за движок.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profit & ROI Comparison Table -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 pb-20">
+    <div class="p-8 sm:p-12 rounded-3xl bg-[#0c0d12] border border-white/[0.08]">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider mb-2 block">Таблица выгоды</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+          Сколько вы экономите при обороте 1 000 000 ₽/мес
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          Наглядное сравнение затрат на обслуживание повторных заказов через маркетплейсы, арендованные конструкторы и собственный мини-маркетплейс.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-sans min-w-[700px]">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-neutral-400 font-mono text-[11px] uppercase tracking-wider">
+              <th class="pb-4 font-normal w-1/4">Показатель</th>
+              <th class="pb-4 font-normal text-center w-1/4">Маркетплейсы (WB / Ozon)</th>
+              <th class="pb-4 font-normal text-center w-1/4">Конструкторы (InSales / Tilda)</th>
+              <th class="pb-4 font-semibold text-center w-1/4 text-slate-900 dark:text-white bg-[#0038ff]/10 border-x border-t border-[#0038ff]/30 rounded-t-xl pt-2">
+                Свой мини-маркетплейс Pxl Studio
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.06] text-neutral-300">
+            <tr>
+              <td class="py-4 font-medium text-white">Комиссия с каждого заказа</td>
+              <td class="py-4 text-center text-red-400 font-mono">25% – 35%</td>
+              <td class="py-4 text-center font-mono">2.5% – 3.5% (эквайринг)</td>
+              <td class="py-4 text-center font-bold text-emerald-400 bg-[#0038ff]/5 border-x border-[#0038ff]/20 font-mono">0% (только 0.4% СБП)</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-white">Потери при обороте 1 млн ₽/мес</td>
+              <td class="py-4 text-center text-red-400 font-mono">250 000 – 350 000 ₽/мес</td>
+              <td class="py-4 text-center font-mono">35 000 – 50 000 ₽/мес + тариф</td>
+              <td class="py-4 text-center font-bold text-emerald-400 bg-[#0038ff]/5 border-x border-[#0038ff]/20 font-mono">~4 000 ₽/мес (только СБП)</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-white">Ежемесячная аренда платформы</td>
+              <td class="py-4 text-center">Скрыта в комиссиях и СПП</td>
+              <td class="py-4 text-center">От 5 000 до 25 000 ₽/мес вечно</td>
+              <td class="py-4 text-center font-bold text-emerald-400 bg-[#0038ff]/5 border-x border-[#0038ff]/20">0 ₽ (только хостинг ~1000 ₽)</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-white">Поступление денег на счёт</td>
+              <td class="py-4 text-center text-neutral-400">Раз в неделю / задержки</td>
+              <td class="py-4 text-center">1–3 рабочих дня</td>
+              <td class="py-4 text-center font-bold text-slate-900 dark:text-white bg-[#0038ff]/5 border-x border-[#0038ff]/20">Мгновенно по СБП</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-white">База контактов покупателей</td>
+              <td class="py-4 text-center text-red-400">Закрыта (принадлежит WB/Ozon)</td>
+              <td class="py-4 text-center">На сервере конструктора</td>
+              <td class="py-4 text-center font-bold text-emerald-400 bg-[#0038ff]/5 border-x border-[#0038ff]/20">100% ваша (выгрузки, CRM)</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-white">Окупаемость запуска</td>
+              <td class="py-4 text-center text-neutral-500">Никогда — платите постоянно</td>
+              <td class="py-4 text-center text-neutral-400">Постоянные доплаты за модули</td>
+              <td class="py-4 text-center font-bold text-emerald-400 bg-[#0038ff]/10 border-x border-b border-[#0038ff]/30 rounded-b-xl">1–2 месяца работы</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Funnel (4 Steps) -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 pb-20">
+    <div class="mb-10">
+      <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider mb-2 block">Этапы запуска</span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Как мы запускаем ваш мини-маркетплейс</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <div class="text-xs font-mono text-[#0038ff] font-bold mb-3">ШАГ 01 · ДЕНЬ 1</div>
+        <h3 class="text-base font-bold text-white mb-2">Разбор и подбор тарифа</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">За 20 минут считаем вашу текущую экономику, выбираем нужные интеграции (СДЭК, МойСклад, 1С) и фиксируем точную смету.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <div class="text-xs font-mono text-[#0038ff] font-bold mb-3">ШАГ 02 · ДНИ 2–7</div>
+        <h3 class="text-base font-bold text-white mb-2">Витрина и каталог</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">Договор и первый этап (40%). Собираем дизайн под ваш бренд, загружаем товары, настраиваем фильтры и корзину.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <div class="text-xs font-mono text-[#0038ff] font-bold mb-3">ШАГ 03 · ДНИ 8–14</div>
+        <h3 class="text-base font-bold text-white mb-2">Оплата, доставка и склад</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">Показываем витрину (этап 30%), подключаем СБП 0.4%, калькулятор СДЭК/Boxberry, чеки 54-ФЗ и синхронизацию остатков.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <div class="text-xs font-mono text-emerald-400 font-bold mb-3">ШАГ 04 · ЗАПУСК</div>
+        <h3 class="text-base font-bold text-white mb-2">Старт и перелив базы</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">Финальный расчёт (30%), передаём вам сайт, коды и макеты QR-вкладышей в заказы. Поддерживаем 15 дней после старта.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objection Handling (FAQ) -->
+  <section class="relative z-10 max-w-5xl mx-auto px-6 pb-24">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono text-[#0038ff] uppercase tracking-wider mb-2 block">Частые вопросы</span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Ответы на главные сомнения селлеров</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-2">У меня уже хорошо идут продажи на WB и Ozon. Зачем мне свой сайт?</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          Маркетплейс — отличный источник новых покупателей, но вы каждый раз отдаёте 25–35% даже за тех клиентов, которые уже знают ваш бренд и покупают повторно. Собственный сайт не заменяет WB/Ozon, а забирает повторные продажи с комиссией всего 0.4% и даёт вам независимую базу, которую невозможно заблокировать.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-2">Где я возьму трафик? Люди же привыкли покупать на маркетплейсах.</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          Самый дешёвый и быстрый способ — QR-вкладыш внутри каждой посылки WB/Ozon (расширенная гарантия, бонус или скидка 10–15% на следующий заказ напрямую). Плюс внешний трафик от блогеров, Reels и Яндекс Директа выгоднее вести сразу на свой сайт, чем платить с него ещё и 30% комиссии маркетплейсу.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-2">Почему не сделать на обычном конструкторе вроде Tilda или InSales?</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          На конструкторах вы постоянно платите аренду, упираетесь в тормоза мобильной версии и ограничения шаблонов, а при росте каталога или нестандартной логистике (тирные скидки, QR-трекинг, сложные связки с 1С) конструктор всё равно приходится переписывать с нуля. У нас вы один раз покупаете свой актив, который полностью принадлежит вам.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-2">Что с доставкой, онлайн-кассой (54-ФЗ) и чеками?</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          Мы подключаем готовые модули СДЭК, Boxberry и Почты России (клиент сам выбирает удобный ПВЗ на карте при оформлении), а также настраиваем приём оплат через СБП с автоматическим пробитием чеков по 54-ФЗ. Вся внешняя инфраструктура работает автоматически.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-2">Когда окупятся вложения в разработку?</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          При переводе хотя бы 15–20% повторных заказов на свой сайт (при общем обороте от 1–1.5 млн ₽/мес) вы экономите 80 000 – 150 000 ₽ ежемесячно только на разнице комиссий. В среднем проект полностью окупается за 1–2 месяца.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Pre-Footer CTA -->
+  <section class="relative z-10 py-28 border-t border-white/[0.06] bg-[#050505] overflow-hidden text-center">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(0,56,255,0.08),transparent_70%)] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[#0038ff] mb-4 block font-mono">Следующий шаг</span>
+      <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 max-w-2xl mx-auto leading-tight">
+        Рассчитаем точную смету под ваш ассортимент?
+      </h2>
+      <p class="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed mb-10">
+        Оставьте заявку на 20-минутный разбор или посмотрите потенциальную экономию в нашем калькуляторе.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openModal()" class="w-full sm:w-auto px-9 py-4 rounded-full bg-white text-black font-semibold text-base hover:bg-neutral-200 transition-all active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.15)]">
+          Записаться на разбор и смету
+        </button>
+        <a href="calculator.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/[0.04] border border-white/[0.1] text-white font-medium text-base hover:bg-white/[0.08] hover:border-white/[0.2] transition-all flex items-center justify-center gap-2">
+          <span>Открыть калькулятор маржи</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#050505] pt-20 pb-16 overflow-hidden">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[140px] md:text-[230px] font-extrabold text-white/[0.04] select-none pointer-events-none tracking-tighter whitespace-nowrap">
+      PXL STUDIO
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
+
+        <div class="col-span-2 md:col-span-1 space-y-4">
+          <a href="index.html" class="flex items-center gap-3 group hover:opacity-85 transition-opacity">
+            <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain transition-transform group-hover:scale-95 duration-200" />
+            <span class="font-bold text-lg tracking-tight text-white">Pxl Studio</span>
+          </a>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Инженерная студия разработки собственных мини-маркетплейсов и платформ прямых продаж.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Навигация</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="solutions.html" class="hover:text-white transition-colors">Решения</a></li>
+            <li><a href="pricing.html" class="hover:text-white transition-colors">Тарифы</a></li>
+            <li><a href="audience.html" class="hover:text-white transition-colors">Для кого</a></li>
+            <li><a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a></li>
+            <li><a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a></li>
+            <li><a href="trust.html" class="hover:text-white transition-colors">Гарантии</a></li>
+            <li><a href="research.html" class="hover:text-white transition-colors">Исследования</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Экосистема</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="ecosystem.html#pxldata" class="hover:text-white transition-colors">PxlData (Парсинг &amp; ЛПР)</a></li>
+            <li><a href="ecosystem.html#academy" class="hover:text-white transition-colors">PxlAcademy (Курсы)</a></li>
+            <li><a href="ecosystem.html#partners" class="hover:text-white transition-colors">PxlPartners (Партнерам)</a></li>
+            <li><a href="ecosystem.html#venture" class="hover:text-white transition-colors">Венчурный раунд</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Правовая информация</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><a href="legal.html#privacy" class="hover:text-white transition-colors">Политика конфиденциальности</a></li>
+            <li><a href="legal.html#consent" class="hover:text-white transition-colors">Согласие на обработку данных</a></li>
+            <li><a href="legal.html#terms" class="hover:text-white transition-colors">Пользовательское соглашение</a></li>
+            <li><a href="legal.html#ip" class="hover:text-white transition-colors">Отчуждение прав на код</a></li>
+            <li><a href="legal.html#nda" class="hover:text-white transition-colors">Соглашение о неразглашении (NDA)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Контакты</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400 mb-4">
+            <li><button onclick="openModal()" class="hover:text-white transition-colors cursor-pointer text-left">Забронировать разбор</button></li>
+          </ul>
+          <div class="flex items-center gap-3">
+            <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-neutral-300 hover:text-white hover:bg-[#0038ff]/20 hover:border-[#0038ff] transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            </a>
+            <a href="https://t.me/pxlbot_studios_bot" target="_blank" rel="noopener noreferrer" title="Бот" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-neutral-300 hover:text-white hover:bg-[#0038ff]/20 hover:border-[#0038ff] transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-neutral-500 font-mono">
+        <div>© 2026 Pxl Studio. Все права защищены.</div>
+        <div>Разработка собственных мини-маркетплейсов и B2B-платформ.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lead Capture Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-lg p-8 rounded-2xl bg-[#0c0d12] border border-white/[0.1] shadow-2xl relative transform scale-95 transition-transform duration-300" id="modal-card">
+      <button onclick="closeModal()" class="absolute top-6 right-6 text-neutral-400 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#0038ff] mb-2 block font-mono">Разбор и смета</span>
+        <h3 class="text-2xl font-bold text-white tracking-tight mb-2">Обсудить запуск проекта</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          20 минут диалога: рассчитаем вашу экономию на комиссиях и подберём оптимальный тариф. Без спама.
+        </p>
+      </div>
+
+      <form id="audit-form" onsubmit="submitForm(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Ваше имя</label>
+          <input type="text" required placeholder="Константин" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0038ff] transition-colors" />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Telegram или телефон</label>
+          <input type="text" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0038ff] transition-colors" />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-neutral-300 block mb-1.5 font-mono">Ваш сегмент бизнеса</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-[#0c0d12] border border-white/[0.1] text-sm text-white focus:outline-none focus:border-[#0038ff] transition-colors">
+            <option value="seller">Селлер маркетплейсов (Wildberries / Ozon)</option>
+            <option value="b2b">B2B производитель / Оптовый поставщик</option>
+            <option value="d2c">D2C бренд / Онлайн-ритейл</option>
+            <option value="other">Другой бизнес</option>
+          </select>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-[11px] text-slate-600 dark:text-neutral-400 cursor-pointer pt-1">
+          <input type="checkbox" required class="mt-0.5 accent-[#0038ff] w-4 h-4 rounded shrink-0 cursor-pointer" />
+          <span class="leading-snug">
+            Даю <a href="legal.html#consent" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">согласие на обработку персональных данных</a> и принимаю <a href="legal.html#privacy" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">Политику конфиденциальности</a> (152-ФЗ).
+          </span>
+        </label>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-all active:scale-95">
+            Подтвердить запись
+          </button>
+        </div>
+
+        <div class="text-[11px] text-center text-neutral-500">
+          Конфиденциальность гарантируется соглашением о неразглашении (NDA).
+        </div>
+      </form>
+
+      <div id="form-success" class="hidden text-center py-6 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white">Заявка принята!</h3>
+        <p class="text-xs text-neutral-400 max-w-sm mx-auto leading-relaxed">
+          Руководитель студии свяжется с вами в ближайшее время и предложит удобные слоты для разбора.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

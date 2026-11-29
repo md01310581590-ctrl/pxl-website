@@ -90,6 +90,7 @@
       <!-- Desktop Navigation links  -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-400">
         <a href="solutions.html" class="hover:text-white transition-colors">Решения</a>
+        <a href="pricing.html" class="hover:text-white transition-colors">Тарифы</a>
         <a href="audience.html" class="hover:text-white transition-colors">Для кого</a>
         <a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a>
         <a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a>
@@ -124,28 +125,35 @@
       
       <!-- Top Announcement Pill -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-xs font-medium text-neutral-300 mb-8 hover:border-white/[0.2] transition-colors cursor-pointer" onclick="openModal()">
-        <span>Архитектурный аудит действующих каналов продаж</span>
+        <span>Запуск за 14 дней по договору · Фиксированная цена</span>
         <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
       </div>
 
       <!-- Main Headline -->
       <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-8 leading-[1.08]">
-        Свой мини-маркетплейс для лидеров рынка
+        Свой мини-маркетплейс для селлеров WB и Ozon
       </h1>
 
       <!-- Subtitle -->
       <p class="text-lg sm:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-        Проектируем и запускаем суверенные торговые платформы и интернет-магазины. Возвращаем до 35% маржи, которую забирают сторонние маркетплейсы, и создаем независимый цифровой актив с базой постоянных покупателей.
+        Создаём ваш собственный сайт-магазин с оплатой через СБП (0.4%), доставкой СДЭК/Boxberry и синхронизацией остатков. Перестаньте отдавать 25–35% с каждого повторного заказа маркетплейсам и соберите свою базу покупателей.
       </p>
 
       <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
         <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-black font-semibold text-base hover:bg-neutral-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.15)]">
-          Записаться на 20-минутный разбор
+          Обсудить запуск и смету
         </button>
-        <a href="calculator.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/[0.05] border border-white/[0.12] text-white font-medium text-base hover:bg-white/[0.1] hover:border-white/[0.25] transition-all text-center">
-          Рассчитать возврат маржи
+        <a href="pricing.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/[0.05] border border-white/[0.12] text-white font-medium text-base hover:bg-white/[0.1] hover:border-white/[0.25] transition-all text-center">
+          Тарифы и окупаемость →
         </a>
+      </div>
+
+      <!-- Guarantee Line -->
+      <div class="text-xs text-neutral-400 mb-14 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono">
+        <span>✓ Поэтапная оплата 40/30/30</span>
+        <span>✓ Гарантия срока запуска в договоре</span>
+        <span>✓ 15 дней поддержки после старта</span>
       </div>
 
       <!-- Key Metric Indicators (Interactive Rolling Counters) -->
@@ -188,67 +196,73 @@
         
         <!-- Central Control Hub Window -->
         <div class="rounded-2xl bg-[#090a0f] border border-white/[0.1] shadow-2xl overflow-hidden">
-          <div class="h-10 bg-white/[0.02] border-b border-white/[0.06] px-4 flex items-center justify-between text-xs text-neutral-400">
+          <div class="min-h-10 py-2.5 sm:py-0 bg-white/[0.02] border-b border-white/[0.06] px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-neutral-400">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/60"></span>
-              <span class="ml-2 font-mono text-[11px] text-neutral-400">pxl-platform: marketplace-core [live]</span>
+              <span class="ml-1 sm:ml-2 font-mono text-[10px] sm:text-[11px] text-neutral-400 truncate">pxl-platform: marketplace-core [live]</span>
             </div>
-            <div class="flex items-center gap-3 text-[11px] font-mono">
+            <div class="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono">
               <span class="text-emerald-400">● Платформа активна</span>
               <span class="text-neutral-500">|</span>
               <span>Эквайринг 0.4%</span>
             </div>
           </div>
 
-          <div class="p-6 md:p-8">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <div class="text-[11px] font-mono text-neutral-500 mb-1">Прямая выручка</div>
-                <div class="text-xl md:text-2xl font-bold text-white">846 000 ₽</div>
+          <div class="p-4 sm:p-6 md:p-8">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+              <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <div class="text-[10px] sm:text-[11px] font-mono text-neutral-500 mb-1">Прямая выручка</div>
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-white whitespace-nowrap">846 000 ₽</div>
                 <div class="text-[10px] text-emerald-400 mt-1">+24.2% к прошлому периоду</div>
               </div>
-              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <div class="text-[11px] font-mono text-neutral-500 mb-1">Сохранено маржи</div>
-                <div class="text-xl md:text-2xl font-bold text-emerald-400">253 800 ₽</div>
+              <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <div class="text-[10px] sm:text-[11px] font-mono text-neutral-500 mb-1">Сохранено маржи</div>
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-emerald-400 whitespace-nowrap">253 800 ₽</div>
                 <div class="text-[10px] text-neutral-400 mt-1">Осталось в компании</div>
               </div>
-              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <div class="text-[11px] font-mono text-neutral-500 mb-1">Прямых покупателей</div>
-                <div class="text-xl md:text-2xl font-bold text-white">3 140</div>
-                <div class="text-[10px] text-neutral-400 mt-1">100% суверенная база</div>
+              <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <div class="text-[10px] sm:text-[11px] font-mono text-neutral-500 mb-1">Прямых покупателей</div>
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-white whitespace-nowrap">3 140</div>
+                <div class="text-[10px] text-neutral-400 mt-1">100% своя база</div>
               </div>
-              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <div class="text-[11px] font-mono text-neutral-500 mb-1">Конверсия в заказ</div>
-                <div class="text-xl md:text-2xl font-bold text-white">12.4%</div>
+              <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <div class="text-[10px] sm:text-[11px] font-mono text-neutral-500 mb-1">Конверсия в заказ</div>
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-white whitespace-nowrap">12.4%</div>
                 <div class="text-[10px] text-emerald-400 mt-1">Быстрый чекаут</div>
               </div>
             </div>
 
-            <div class="rounded-xl bg-black/40 border border-white/[0.05] p-4 text-xs font-mono">
-              <div class="text-neutral-500 text-[11px] mb-2 uppercase tracking-wider flex justify-between">
+            <div class="rounded-xl bg-black/40 border border-white/[0.05] p-3.5 sm:p-4 text-xs font-mono">
+              <div class="text-neutral-500 text-[10px] sm:text-[11px] mb-3 uppercase tracking-wider flex flex-wrap items-center justify-between gap-2">
                 <span>Прямые продажи на мини-маркетплейсе</span>
                 <span class="text-emerald-400">Real-time Stream</span>
               </div>
-              <div class="space-y-2 text-neutral-300">
-                <div class="flex items-center justify-between py-1.5 border-b border-white/[0.04]">
-                  <span class="text-white">Заказ #ORD-4492 (Флагманский комплект)</span>
-                  <span class="text-neutral-400">Прямой чекаут • 14 900 ₽</span>
-                  <span class="text-emerald-400 font-semibold">+4 470 ₽ маржи</span>
-                  <span class="text-neutral-500 text-[10px]">Только что</span>
+              <div class="space-y-2.5 sm:space-y-2 text-neutral-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 py-2 sm:py-1.5 border-b border-white/[0.04]">
+                  <span class="text-white font-semibold sm:font-normal">Заказ #ORD-4492 (Флагманский комплект)</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1 text-[11px] sm:text-xs">
+                    <span class="text-neutral-400">Прямой чекаут • 14 900 ₽</span>
+                    <span class="text-emerald-400 font-semibold">+4 470 ₽ маржи</span>
+                    <span class="text-neutral-500 text-[10px]">Только что</span>
+                  </div>
                 </div>
-                <div class="flex items-center justify-between py-1.5 border-b border-white/[0.04]">
-                  <span class="text-white">Оптовый счет #B2B-890 (Дилер «ТехноСнаб»)</span>
-                  <span class="text-neutral-400">Безналичный расчет • 380 000 ₽</span>
-                  <span class="text-white font-semibold">Счет оплачен</span>
-                  <span class="text-neutral-500 text-[10px]">3 мин назад</span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 py-2 sm:py-1.5 border-b border-white/[0.04]">
+                  <span class="text-white font-semibold sm:font-normal">Оптовый счет #B2B-890 (Дилер «ТехноСнаб»)</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1 text-[11px] sm:text-xs">
+                    <span class="text-neutral-400">Безналичный расчет • 380 000 ₽</span>
+                    <span class="text-white font-semibold">Счет оплачен</span>
+                    <span class="text-neutral-500 text-[10px]">3 мин назад</span>
+                  </div>
                 </div>
-                <div class="flex items-center justify-between py-1.5">
-                  <span class="text-white">Повторная покупка через Telegram мост</span>
-                  <span class="text-neutral-400">Клиент @alex_m • 7 400 ₽</span>
-                  <span class="text-emerald-400 font-semibold">Комиссия 0%</span>
-                  <span class="text-neutral-500 text-[10px]">8 мин назад</span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 py-2 sm:py-1.5">
+                  <span class="text-white font-semibold sm:font-normal">Повторная покупка через QR-мост</span>
+                  <div class="flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1 text-[11px] sm:text-xs">
+                    <span class="text-neutral-400">Клиент @alex_m • 7 400 ₽</span>
+                    <span class="text-emerald-400 font-semibold">Комиссия 0%</span>
+                    <span class="text-neutral-500 text-[10px]">8 мин назад</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -259,7 +273,13 @@
         <!-- Satellite Floating Micro-Card 1 -->
         <div class="floating-glass rounded-2xl p-4 md:p-5 w-72 md:w-80 absolute -top-4 -left-2 md:-left-8 hidden lg:block transform -rotate-1 hover:rotate-0 transition-transform duration-300">
           <div class="flex items-center gap-2 mb-2">
-            <div class="w-6 h-6 rounded-full bg-[#0038ff] flex items-center justify-center text-white text-[10px] font-bold">PXL</div>
+            <div class="w-6 h-6 rounded-full bg-[#0038ff] flex items-center justify-center text-white flex-shrink-0 shadow-sm shadow-blue-500/30">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
             <div class="text-xs font-semibold text-white">Прямой заказ на платформе</div>
             <div class="text-[10px] text-neutral-500 ml-auto font-mono">2m ago</div>
           </div>
@@ -298,7 +318,7 @@
             </div>
             <div class="text-[10px] text-emerald-400">Прямая покупка без наценки площадок</div>
           </div>
-          <button class="w-full py-2.5 rounded-xl bg-[#0038ff] text-white text-xs font-semibold hover:bg-blue-600 transition-colors">
+          <button style="color: #ffffff !important;" class="w-full py-2.5 rounded-xl bg-[#0038ff] text-white !text-white keep-white text-xs font-semibold hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/20 active:scale-95 cursor-pointer">
             Оформить заказ
           </button>
         </div>
@@ -343,7 +363,7 @@
               </div>
               <div class="flex items-start gap-2.5">
                 <span class="text-emerald-400 font-bold text-base leading-none">✓</span>
-                <span>Закрытый отчет по рынку: на чем реально теряют деньги и время селлеры в 2026</span>
+                <span>Персональный бонус: закрытая база инсайтов и решений для селлеров в 2026</span>
               </div>
               <div class="flex items-start gap-2.5">
                 <span class="text-emerald-400 font-bold text-base leading-none">✓</span>
@@ -358,7 +378,7 @@
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </button>
             <span class="text-[11px] font-mono text-neutral-400 text-center lg:text-right">
-              Уже поделились опытом: 58 селлеров (оборот &gt;740 млн ₽)
+              Уже поделились опытом: <span id="survey-counter" class="inline-block font-bold text-slate-900 dark:text-white transition-all duration-300">58</span> селлеров (оборот &gt;740 млн ₽)
             </span>
           </div>
 
@@ -423,7 +443,7 @@
       <div class="lg:col-span-8 space-y-6">
         
         <!-- Chart 1: Revenue & Margin Growth Area Chart -->
-        <div class="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] shadow-2xl relative">
+        <div id="revenue-chart-card" class="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] shadow-2xl relative cursor-pointer" title="Нажмите, чтобы повторить анимацию графика">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <h3 class="text-base font-bold text-white mb-1">Динамика оборота мини-маркетплейса</h3>
@@ -443,53 +463,54 @@
           </div>
 
           <!-- Professional High-Resolution SVG Area Chart -->
-          <div class="w-full h-56 relative">
-            <svg viewBox="0 0 700 220" class="w-full h-full overflow-visible" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0038ff" stop-opacity="0.35" />
-                  <stop offset="100%" stop-color="#0038ff" stop-opacity="0.0" />
-                </linearGradient>
-              </defs>
-
-              <!-- Subtle Grid lines -->
-              <line x1="0" y1="40" x2="700" y2="40" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
-              <line x1="0" y1="90" x2="700" y2="90" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
-              <line x1="0" y1="140" x2="700" y2="140" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
-              <line x1="0" y1="190" x2="700" y2="190" stroke="rgba(255,255,255,0.08)" />
-
-              
-
-              <!-- Marketplace Benchmark Curve (Purple Dashed Line) -->
-              <path d="M 0 165 Q 160 158, 320 148 T 520 135 T 700 120" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
-              <circle cx="700" cy="120" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="2" />
-              <circle cx="320" cy="148" r="3.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" />
-
-              <!-- Main Platform Area Curve (Silky Bezier + Gradient Fill) -->
-              <path d="M 0 170 Q 140 155, 280 120 T 490 65 T 700 20 L 700 190 L 0 190 Z" fill="url(#chartGrad)" />
-              <path d="M 0 170 Q 140 155, 280 120 T 490 65 T 700 20" fill="none" stroke="#0038ff" stroke-width="3.5" />
-
-              <!-- Peak Data Point with Tooltip Indicator -->
-              <circle cx="700" cy="20" r="5" fill="#ffffff" stroke="#0038ff" stroke-width="3" />
-              <circle cx="490" cy="65" r="4" fill="#ffffff" stroke="#0038ff" stroke-width="2" />
-              <circle cx="280" cy="120" r="4" fill="#ffffff" stroke="#0038ff" stroke-width="2" />
-            </svg>
-
-            <!-- Peak Value Tooltip Pill -->
-            <div class="absolute -top-3 right-0 bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.15] px-3 py-1.5 rounded-xl shadow-xl text-right">
+          <div class="w-full relative">
+            <!-- Peak Value Tooltip Pill (Above chart on mobile, floating top-right on desktop) -->
+            <div class="chart-tooltip-pop mb-3 sm:mb-0 inline-block sm:block sm:absolute sm:-top-3 sm:right-0 bg-white dark:bg-[#0c0d12] border border-slate-200 dark:border-white/[0.15] px-3 py-1.5 rounded-xl shadow-xl sm:text-right z-10">
               <div class="text-[10px] font-mono text-slate-500 dark:text-neutral-400">Ноябрь (Текущий)</div>
               <div class="text-xs font-bold text-slate-900 dark:text-white font-mono">7 840 000 ₽ <span class="text-emerald-500 dark:text-emerald-400 font-semibold">(+38%)</span></div>
+            </div>
+
+            <div class="w-full h-36 sm:h-56 relative">
+              <svg viewBox="0 0 700 220" class="w-full h-full overflow-visible" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0038ff" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#0038ff" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle Grid lines -->
+                <line x1="0" y1="40" x2="700" y2="40" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+                <line x1="0" y1="90" x2="700" y2="90" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+                <line x1="0" y1="140" x2="700" y2="140" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+                <line x1="0" y1="190" x2="700" y2="190" stroke="rgba(255,255,255,0.08)" />
+
+                <!-- Marketplace Benchmark Curve (Purple Dashed Line) -->
+                <path d="M 0 165 Q 160 158, 320 148 T 520 135 T 700 120" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+                <circle cx="700" cy="120" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="2" />
+                <circle cx="320" cy="148" r="3.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" />
+
+                <!-- Main Platform Area Curve (Silky Bezier + Gradient Fill) -->
+                <path class="chart-area-fade" d="M 0 170 Q 140 155, 280 120 T 490 65 T 700 20 L 700 190 L 0 190 Z" fill="url(#chartGrad)" />
+                <path class="chart-line-draw" d="M 0 170 Q 140 155, 280 120 T 490 65 T 700 20" fill="none" stroke="#0038ff" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Peak Data Point with Tooltip Indicator -->
+                <circle class="chart-peak-ring chart-dot-pop chart-dot-3" cx="700" cy="20" r="7" fill="none" stroke="#0038ff" stroke-width="2" />
+                <circle class="chart-dot-pop chart-dot-3" cx="700" cy="20" r="5" fill="#ffffff" stroke="#0038ff" stroke-width="3" />
+                <circle class="chart-dot-pop chart-dot-2" cx="490" cy="65" r="4" fill="#ffffff" stroke="#0038ff" stroke-width="2" />
+                <circle class="chart-dot-pop chart-dot-1" cx="280" cy="120" r="4" fill="#ffffff" stroke="#0038ff" stroke-width="2" />
+              </svg>
             </div>
           </div>
 
           <!-- X-Axis Labels -->
-          <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-neutral-500 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
-            <span>Июнь</span>
-            <span>Июль</span>
-            <span>Август</span>
-            <span>Сентябрь</span>
-            <span>Октябрь</span>
-            <span class="text-slate-900 dark:text-white font-bold">Ноябрь (Текущий)</span>
+          <div class="flex justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-neutral-500 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+            <span>Июн<span class="hidden sm:inline">ь</span></span>
+            <span>Июл<span class="hidden sm:inline">ь</span></span>
+            <span>Авг<span class="hidden sm:inline">уст</span></span>
+            <span>Сен<span class="hidden sm:inline">тябрь</span></span>
+            <span>Окт<span class="hidden sm:inline">ябрь</span></span>
+            <span class="text-slate-900 dark:text-white font-bold">Ноя<span class="hidden sm:inline">брь (Текущий)</span></span>
           </div>
         </div>
 
@@ -501,7 +522,7 @@
               <div class="text-xs text-neutral-400">Рост доли постоянных и оптовых покупателей с высоким чеком</div>
             </div>
 
-            <div class="flex items-center gap-3 text-xs font-mono">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
               <span class="flex items-center gap-1.5 text-neutral-300">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#0038ff]"></span> Постоянные D2C
               </span>
@@ -518,9 +539,9 @@
           <div class="space-y-4">
             
             <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-neutral-400">Сентябрь (Запуск D2C воронки)</span>
-                <span class="text-white font-semibold">2.4 млн ₽ / мес</span>
+              <div class="flex flex-wrap justify-between gap-1 text-xs font-mono mb-1.5">
+                <span class="text-neutral-400">Сентябрь (Запуск воронки)</span>
+                <span class="text-white font-semibold whitespace-nowrap">2.4 млн ₽ / мес</span>
               </div>
               <div class="w-full h-4 rounded-full bg-white/[0.04] overflow-hidden flex">
                 <div class="h-full bg-[#0038ff]" style="width: 25%;"></div>
@@ -530,9 +551,9 @@
             </div>
 
             <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-neutral-400">Октябрь (Подключение B2B портала)</span>
-                <span class="text-white font-semibold">4.8 млн ₽ / мес</span>
+              <div class="flex flex-wrap justify-between gap-1 text-xs font-mono mb-1.5">
+                <span class="text-neutral-400">Октябрь (B2B портал)</span>
+                <span class="text-white font-semibold whitespace-nowrap">4.8 млн ₽ / мес</span>
               </div>
               <div class="w-full h-4 rounded-full bg-white/[0.04] overflow-hidden flex">
                 <div class="h-full bg-[#0038ff]" style="width: 42%;"></div>
@@ -542,9 +563,9 @@
             </div>
 
             <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-white font-bold">Ноябрь (Суверенная база работает)</span>
-                <span class="text-emerald-400 font-bold">7.84 млн ₽ / мес</span>
+              <div class="flex flex-wrap justify-between gap-1 text-xs font-mono mb-1.5">
+                <span class="text-white font-bold">Ноябрь (Своя база)</span>
+                <span class="text-emerald-400 font-bold whitespace-nowrap">7.84 млн ₽ / мес</span>
               </div>
               <div class="w-full h-4 rounded-full bg-white/[0.04] overflow-hidden flex">
                 <div class="h-full bg-[#0038ff]" style="width: 58%;"></div>
@@ -735,29 +756,28 @@
 
   <!-- Unified Footer -->
   <footer class="relative z-10 border-t border-white/[0.08] bg-[#050505] pt-20 pb-16 overflow-hidden">
-    <!-- Visible Background Watermark: Increased opacity to 0.045 so it is clearly visible -->
     <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[140px] md:text-[230px] font-extrabold text-white/[0.04] select-none pointer-events-none tracking-tighter whitespace-nowrap">
       PXL STUDIO
     </div>
 
     <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
-        
+
         <div class="col-span-2 md:col-span-1 space-y-4">
-          <div class="flex items-center gap-3">
-            <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain" />
+          <a href="index.html" class="flex items-center gap-3 group hover:opacity-85 transition-opacity">
+            <img src="logo.png" alt="Pxl Studio" class="h-8 w-auto object-contain transition-transform group-hover:scale-95 duration-200" />
             <span class="font-bold text-lg tracking-tight text-white">Pxl Studio</span>
-          </div>
-          <p class="text-xs text-neutral-400 max-w-sm leading-relaxed">
-            Инженерная студия разработки собственных мини-маркетплейсов и автономных платформ прямых продаж.
+          </a>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Инженерная студия разработки собственных мини-маркетплейсов и платформ прямых продаж.
           </p>
         </div>
 
-        <!-- 1. Навигация (Бот убран) -->
         <div>
           <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Навигация</h4>
           <ul class="space-y-2.5 text-xs text-neutral-400">
             <li><a href="solutions.html" class="hover:text-white transition-colors">Решения</a></li>
+            <li><a href="pricing.html" class="hover:text-white transition-colors">Тарифы</a></li>
             <li><a href="audience.html" class="hover:text-white transition-colors">Для кого</a></li>
             <li><a href="calculator.html" class="hover:text-white transition-colors">Калькулятор</a></li>
             <li><a href="ecosystem.html" class="hover:text-white transition-colors">Экосистема</a></li>
@@ -766,22 +786,20 @@
           </ul>
         </div>
 
-        <!-- 2. Экосистема -->
         <div>
           <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Экосистема</h4>
           <ul class="space-y-2.5 text-xs text-neutral-400">
-            <li><a href="ecosystem.html#pxldata" class="hover:text-white transition-colors">PxlData (Парсинг & ЛПР)</a></li>
+            <li><a href="ecosystem.html#pxldata" class="hover:text-white transition-colors">PxlData (Парсинг &amp; ЛПР)</a></li>
             <li><a href="ecosystem.html#academy" class="hover:text-white transition-colors">PxlAcademy (Курсы)</a></li>
             <li><a href="ecosystem.html#partners" class="hover:text-white transition-colors">PxlPartners (Партнерам)</a></li>
             <li><a href="ecosystem.html#venture" class="hover:text-white transition-colors">Венчурный раунд</a></li>
           </ul>
         </div>
 
-        <!-- 3. Правовая информация (Вынесена в отдельную колонку согласно законам РФ) -->
         <div>
           <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Правовая информация</h4>
           <ul class="space-y-2.5 text-xs text-neutral-400">
-            <li><a href="legal.html#privacy" class="hover:text-white transition-colors">Политика конфиденциальности (152-ФЗ)</a></li>
+            <li><a href="legal.html#privacy" class="hover:text-white transition-colors">Политика конфиденциальности</a></li>
             <li><a href="legal.html#consent" class="hover:text-white transition-colors">Согласие на обработку данных</a></li>
             <li><a href="legal.html#terms" class="hover:text-white transition-colors">Пользовательское соглашение</a></li>
             <li><a href="legal.html#ip" class="hover:text-white transition-colors">Отчуждение прав на код</a></li>
@@ -789,39 +807,26 @@
           </ul>
         </div>
 
-        <!-- 4. Контакты: Только "Забронировать аудит" + квадратные иконки TG и Бота -->
         <div>
           <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-mono">Контакты</h4>
-          <div class="space-y-4">
-            <div>
-              <button onclick="openModal()" class="text-xs text-neutral-400 hover:text-white transition-colors text-left font-sans">
-                Забронировать аудит
-              </button>
-            </div>
-            
-            <!-- Minimalist Icon Buttons (Telegram & Bot) -->
-            <div class="flex items-center gap-2 pt-1">
-              <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-white/[0.2] hover:bg-white/[0.08] text-neutral-400 hover:text-white flex items-center justify-center transition-all group">
-                <svg class="w-4 h-4 text-[#0038ff] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-                </svg>
-              </a>
-
-              <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Бот" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-white/[0.2] hover:bg-white/[0.08] text-neutral-400 hover:text-white flex items-center justify-center transition-all group">
-                <svg class="w-4 h-4 text-[#0038ff] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-                </svg>
-              </a>
-            </div>
+          <ul class="space-y-2.5 text-xs text-neutral-400 mb-4">
+            <li><button onclick="openModal()" class="hover:text-white transition-colors cursor-pointer text-left">Забронировать разбор</button></li>
+          </ul>
+          <div class="flex items-center gap-3">
+            <a href="https://t.me/pxl_studio" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-neutral-300 hover:text-white hover:bg-[#0038ff]/20 hover:border-[#0038ff] transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            </a>
+            <a href="https://t.me/pxlbot_studios_bot" target="_blank" rel="noopener noreferrer" title="Бот" class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-neutral-300 hover:text-white hover:bg-[#0038ff]/20 hover:border-[#0038ff] transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
           </div>
         </div>
 
       </div>
 
-      <!-- Bottom Bar: Only copyright (removed duplicate legal and telegram links per Photo 4) -->
-      <div class="pt-8 border-t border-white/[0.06] flex items-center justify-between text-xs text-neutral-500 font-mono">
-        <div>&copy; 2026 Pxl Studio. Экосистема суверенных e-com решений.</div>
-        <div class="text-[11px] text-slate-500 dark:text-neutral-500 text-center sm:text-right">Информация на сайте не является публичной офертой (ст. 437 ГК РФ). Персональные данные защищены 152-ФЗ.</div>
+      <div class="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-neutral-500 font-mono">
+        <div>© 2026 Pxl Studio. Все права защищены.</div>
+        <div>Разработка собственных мини-маркетплейсов и B2B-платформ.</div>
       </div>
     </div>
   </footer>
@@ -862,6 +867,12 @@
             <option value="other">Другой бизнес</option>
           </select>
         </div>
+        <label class="flex items-start gap-2.5 text-[11px] text-slate-600 dark:text-neutral-400 cursor-pointer pt-1">
+          <input type="checkbox" required class="mt-0.5 accent-[#0038ff] w-4 h-4 rounded shrink-0 cursor-pointer" />
+          <span class="leading-snug">
+            Даю <a href="legal.html#consent" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">согласие на обработку персональных данных</a> и принимаю <a href="legal.html#privacy" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">Политику конфиденциальности</a> (152-ФЗ).
+          </span>
+        </label>
 
         <div class="pt-2">
           <button type="submit" class="w-full py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-all active:scale-95">
@@ -871,9 +882,6 @@
 
         <div class="text-[11px] text-center text-neutral-500">
           Конфиденциальность гарантируется соглашением о неразглашении (NDA).
-        </div>
-        <div class="text-[11px] text-center text-slate-500 dark:text-neutral-400 mt-2.5 leading-tight">
-          Нажимая кнопку «Подтвердить запись», вы соглашаетесь с <a href="legal.html" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">Политикой конфиденциальности</a> и даете <a href="legal.html#consent" target="_blank" class="underline hover:text-slate-900 dark:hover:text-white transition-colors">согласие на обработку персональных данных (152-ФЗ)</a>.
         </div>
       </form>
 
@@ -971,7 +979,7 @@
             <span id="step1-count-hint" class="text-[11px] font-mono text-slate-500 dark:text-neutral-500">
               Выберите один или несколько вариантов
             </span>
-            <button type="button" id="step1-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-50 cursor-not-allowed" disabled>
+            <button type="button" id="step1-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 !text-white text-white keep-white dark:bg-white dark:!text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-45 cursor-not-allowed select-none" disabled>
               Далее →
             </button>
           </div>
@@ -1000,7 +1008,7 @@
             <button type="button" onclick="prevSurveyStep()" class="px-4 py-2 rounded-full border border-slate-300 dark:border-white/[0.1] text-xs font-mono text-slate-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer">
               ← Назад
             </button>
-            <button type="button" id="step2-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-50 cursor-not-allowed" disabled>
+            <button type="button" id="step2-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 !text-white text-white keep-white dark:bg-white dark:!text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-45 cursor-not-allowed select-none" disabled>
               Далее →
             </button>
           </div>
@@ -1047,7 +1055,7 @@
             <button type="button" onclick="prevSurveyStep()" class="px-4 py-2 rounded-full border border-slate-300 dark:border-white/[0.1] text-xs font-mono text-slate-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer">
               ← Назад
             </button>
-            <button type="button" id="step3-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-50 cursor-not-allowed" disabled>
+            <button type="button" id="step3-next-btn" onclick="nextSurveyStep()" class="px-6 py-2.5 rounded-full bg-slate-900 !text-white text-white keep-white dark:bg-white dark:!text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all font-sans opacity-45 cursor-not-allowed select-none" disabled>
               Далее →
             </button>
           </div>
@@ -1057,10 +1065,10 @@
         <div id="survey-step-4" class="survey-step-view space-y-5 hidden">
           <div>
             <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
-              Куда прислать закрытый отчет по рынку и доступ к будущему сервису?
+              Куда прислать ваш персональный бонус и доступ к будущему сервису?
             </h3>
             <p class="text-xs text-slate-500 dark:text-neutral-400 leading-relaxed font-normal">
-              Оставьте контакт для отправки отчета и приглашения в закрытое тестирование.
+              Оставьте контакт для отправки бонуса и приглашения в закрытое тестирование.
             </p>
           </div>
 
@@ -1095,24 +1103,32 @@
           </div>
 
           <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] cursor-pointer">
-            <input type="checkbox" id="survey-call-consent" checked class="mt-0.5 accent-emerald-500 w-4 h-4 rounded" />
+            <input type="checkbox" id="survey-call-consent" class="mt-0.5 accent-emerald-500 w-4 h-4 rounded shrink-0" />
             <span class="text-xs text-slate-700 dark:text-neutral-300 leading-snug">
-              Готов созвониться на 15 минут с основателем студии — подробнее разобрать задачу и первым протестировать прототип
+              Готов созвониться на 15 минут с руководителем студии — подробнее разобрать задачу и первым протестировать прототип
             </span>
           </label>
 
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="prevSurveyStep()" class="px-4 py-2 rounded-full border border-slate-300 dark:border-white/[0.1] text-xs font-mono text-slate-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer">
-              ← Назад
-            </button>
-            <button type="button" onclick="finishSurveyForm()" class="px-8 py-3 rounded-full bg-emerald-500 text-white dark:bg-emerald-400 dark:text-black font-semibold text-xs sm:text-sm hover:bg-emerald-600 dark:hover:bg-emerald-300 transition-all font-sans active:scale-95 shadow-[0_0_20px_rgba(52,211,153,0.3)] cursor-pointer">
-              Отправить и забрать отчет →
-            </button>
-            <div class="text-[11px] text-center text-slate-500 dark:text-neutral-400 mt-3 leading-tight max-w-md mx-auto">
-              Нажимая кнопку, вы соглашаетесь с условиями <a href="legal.html" target="_blank" class="underline hover:text-emerald-500 transition-colors">Политики конфиденциальности</a> и даете <a href="legal.html#consent" target="_blank" class="underline hover:text-emerald-500 transition-colors">согласие на обработку персональных данных (152-ФЗ)</a>. Гарантия конфиденциальности NDA.
-            </div>
+          <label class="flex items-start gap-2.5 text-[11px] text-slate-600 dark:text-neutral-400 cursor-pointer px-1">
+            <input type="checkbox" id="survey-pd-consent" class="mt-0.5 accent-emerald-500 w-4 h-4 rounded shrink-0 cursor-pointer" />
+            <span class="leading-snug">
+              Даю <a href="legal.html#consent" target="_blank" class="underline hover:text-emerald-500 transition-colors">согласие на обработку персональных данных</a> и принимаю <a href="legal.html#privacy" target="_blank" class="underline hover:text-emerald-500 transition-colors">Политику конфиденциальности</a> (152-ФЗ). <span class="text-emerald-500">*</span>
+            </span>
+          </label>
+          <div id="pd-error-msg" class="text-[11px] font-mono text-red-500 hidden flex items-center gap-1.5 px-1">
+            <span>✕ Необходимо подтвердить согласие на обработку персональных данных (152-ФЗ)</span>
           </div>
-        </div>
+
+          <div class="pt-3 space-y-3">
+            <div class="flex items-center justify-between gap-4">
+              <button type="button" onclick="prevSurveyStep()" class="px-5 py-2.5 rounded-full border border-slate-300 dark:border-white/[0.15] text-xs font-mono text-slate-700 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-all cursor-pointer">
+                ← Назад
+              </button>
+              <button type="button" onclick="finishSurveyForm()" class="px-7 py-2.5 rounded-full bg-emerald-500 text-white dark:bg-emerald-400 dark:text-slate-950 font-semibold text-xs sm:text-sm hover:bg-emerald-600 dark:hover:bg-emerald-300 transition-all font-sans active:scale-95 shadow-[0_0_20px_rgba(52,211,153,0.3)] cursor-pointer whitespace-nowrap">
+                Забрать бонус →
+              </button>
+            </div>
+          </div></div>
 
       </div>
 
@@ -1123,21 +1139,27 @@
         </div>
         <div class="space-y-2">
           <h3 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Спасибо! Ваша задача зафиксирована в базе исследования Pxl Studio.
+            Спасибо! Ваша анкета принята.
           </h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 max-w-lg mx-auto leading-relaxed">
-            Сводный отчет по рынку 2026 придет вам в Telegram после обработки текущей выборки. А если вы отметили готовность к созвону — мы напишем в течение рабочего дня.
+            Ваш персональный бонус готов к мгновенной выдаче. Нажмите кнопку ниже, чтобы открыть бота и забрать руководство по возврату 35% маржи.
           </p>
         </div>
 
-        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button type="button" onclick="shareSurveyLink(this)" class="w-full sm:w-auto px-6 py-3 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-300 dark:border-white/[0.12] hover:border-emerald-500 hover:bg-slate-200 dark:hover:bg-white/[0.1] text-xs font-mono text-slate-900 dark:text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
-            <span>Поделиться опросом с коллегой-селлером</span>
-            <span class="text-emerald-500 dark:text-emerald-400 font-bold">↗</span>
-          </button>
-          <button type="button" onclick="closeCustdevModal()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black font-semibold text-xs hover:bg-slate-800 dark:hover:bg-neutral-200 transition-all cursor-pointer">
-            Закрыть окно
-          </button>
+        <div class="pt-4 flex flex-col items-center justify-center gap-3 max-w-md mx-auto">
+          <a href="https://t.me/pxlbot_studios_bot?start=bonus" target="_blank" class="w-full py-3.5 px-6 rounded-full bg-[#0038ff] text-white font-semibold text-xs hover:bg-blue-600 transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 cursor-pointer">
+            <span>Забрать бонус в Telegram-боте</span>
+            <span>→</span>
+          </a>
+          <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-2">
+            <button type="button" onclick="shareSurveyLink(this)" class="w-full sm:flex-1 py-2.5 px-4 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-300 dark:border-white/[0.12] hover:border-[#0038ff] text-slate-800 dark:text-neutral-200 text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <span>Поделиться опросом</span>
+              <span class="text-[#0038ff] dark:text-blue-400 font-bold">↗</span>
+            </button>
+            <button type="button" onclick="closeCustdevModal()" class="w-full sm:w-auto py-2.5 px-5 rounded-full border border-slate-200 dark:border-white/[0.08] text-slate-500 dark:text-neutral-400 text-xs hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Закрыть
+            </button>
+          </div>
         </div>
       </div>
 
