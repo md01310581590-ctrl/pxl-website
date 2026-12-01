@@ -1032,16 +1032,16 @@ html:not(.dark) .pxl-hamburger-line {
 /* Drawer Container */
 #pxl-mobile-menu {
   display: none;
-  position: absolute;
-  top: 100%;
+  position: fixed;
+  top: 3.75rem;
   left: 0;
+  right: 0;
   width: 100%;
-  z-index: 45;
+  z-index: 90;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  animation: pxlMenuSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  max-height: calc(100vh - 4.5rem);
+  max-height: calc(100vh - 3.75rem);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }

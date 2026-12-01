@@ -300,48 +300,68 @@ document.addEventListener('click', (e) => {
   if (modal && e.target === modal) closeModal();
 });
 
+const PXL_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwkP8_pPVdeISF5EQO_JBH05NtS69Y0ZD0Yow7bgdMl78s5623FHN1jIzupOJCZD2V_/exec';
+
+function escapeTgHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function sendToWebhook(payloadObj) {
+  const bodyStr = JSON.stringify(payloadObj);
+  return fetch(PXL_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: bodyStr,
+    keepalive: true
+  }).catch(err => {
+    console.error('Webhook fetch failed, trying sendBeacon:', err);
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([bodyStr], { type: 'text/plain;charset=utf-8' });
+        navigator.sendBeacon(PXL_WEBHOOK_URL, blob);
+      }
+    } catch (e) {}
+  });
+}
+
 function submitForm(e) {
   if (e) e.preventDefault();
   const form = document.getElementById('audit-form') || document.getElementById('lead-form');
   const success = document.getElementById('form-success');
   
   if (form) {
-    const inputs = form.querySelectorAll('input, select');
+    const inputs = form.querySelectorAll('input:not([type="checkbox"]), select');
     const name = inputs[0] ? inputs[0].value.trim() : '';
     const contact = inputs[1] ? inputs[1].value.trim() : '';
     const segment = inputs[2] ? inputs[2].value.trim() : '';
     const isInvest = currentModalMode === 'invest' || currentModalMode === 'venture';
+    const pageName = window.location.pathname.split('/').pop() || 'index.html';
 
-    // Direct dispatch to Telegram Bot API
-    try {
-      const botToken = '8858343695:AAEfnHAARQIIL2YnPhZUbr-wIZqVnjrf4ps';
-      const adminChatId = '1850174341';
-      const title = isInvest
-        ? '💎 НОВАЯ ИНВЕСТИЦИОННАЯ ЗАЯВКА (ВЕНЧУРНЫЙ РАУНД)'
-        : '⚡ НОВАЯ ЗАЯВКА НА АУДИТ ВОРОНКИ (PXL STUDIO)';
+    const title = isInvest
+      ? '💎 НОВАЯ ИНВЕСТИЦИОННАЯ ЗАЯВКА (ВЕНЧУРНЫЙ РАУНД)'
+      : '⚡ НОВАЯ ЗАЯВКА НА АУДИТ ВОРОНКИ (PXL STUDIO)';
 
-      const lines = [
-        `<b>${title}</b>`,
-        '',
-        `<b>Имя / Организация:</b> ${name || 'Не указано'}`,
-        `<b>Контакт:</b> ${contact || 'Не указан'}`,
-        `<b>Категория:</b> ${segment || 'Не указано'}`,
-        `<b>Страница:</b> ${window.location.pathname.split('/').pop() || 'ecosystem.html'}`,
-        `<b>Время:</b> ${new Date().toLocaleString('ru-RU')}`
-      ];
+    const lines = [
+      `<b>${title}</b>`,
+      '',
+      `<b>Имя / Организация:</b> ${escapeTgHtml(name || 'Не указано')}`,
+      `<b>Контакт:</b> ${escapeTgHtml(contact || 'Не указан')}`,
+      `<b>Категория:</b> ${escapeTgHtml(segment || 'Не указано')}`,
+      `<b>Страница:</b> ${escapeTgHtml(pageName)}`,
+      `<b>Время:</b> ${new Date().toLocaleString('ru-RU')}`
+    ];
 
-      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: adminChatId,
-          text: lines.join('\n'),
-          parse_mode: 'HTML'
-        })
-      }).catch(err => console.error('Telegram lead alert error:', err));
-    } catch (err) {
-      console.error('Lead dispatch error:', err);
-    }
+    sendToWebhook({
+      type: isInvest ? 'Венчур / Инвестиции' : 'Заявка на аудит',
+      page: pageName,
+      contact: `${name || 'Без имени'} | ${contact || 'Без контакта'}`,
+      summary: `Сегмент: ${segment || 'Не указано'}`,
+      telegramText: lines.join('\n')
+    });
   }
 
   if (form && success) {
@@ -750,10 +770,8 @@ function submitSurveyData(payload) {
   // 2. Structured console log
   console.log('Новая анкета селлера (Pxl Studio CustDev):', record);
 
-  // 3. Instant direct dispatch to Telegram Bot
+  // 3. Instant dispatch via Google Apps Script Webhook (works in RF without VPN)
   try {
-    const botToken = '8858343695:AAEfnHAARQIIL2YnPhZUbr-wIZqVnjrf4ps';
-    const adminChatId = '1850174341';
     const rawZones = payload.processZones || payload.problems;
     const problemsList = Array.isArray(rawZones) && rawZones.length
       ? rawZones.join(', ')
@@ -762,33 +780,27 @@ function submitSurveyData(payload) {
     const problemDesc = payload.problemText || payload.painDescription || 'Не заполнено';
     const revenueVal = payload.revenueTier || 'Не указан';
     const triedVal = payload.triedTools || 'Не указано';
-    
+
     const lines = [
       '📋 <b>НОВАЯ АНКЕТА ИЗ ОПРОСА CUSTDEV (САЙТ PXL STUDIO)</b>',
       '',
-      '<b>Контакт клиента:</b> ' + (payload.contact || 'Не указан'),
-      '<b>Оборот бизнеса в месяц:</b> ' + revenueVal,
-      '<b>Оценка потерь маржи:</b> ' + costVal,
-      '<b>Зоны рутины и потерь:</b> ' + problemsList,
-      '<b>Описание задачи / проблемы:</b> ' + problemDesc,
-      '<b>Что пробовали ранее:</b> ' + triedVal,
+      '<b>Контакт клиента:</b> ' + escapeTgHtml(payload.contact || 'Не указан'),
+      '<b>Оборот бизнеса в месяц:</b> ' + escapeTgHtml(revenueVal),
+      '<b>Оценка потерь маржи:</b> ' + escapeTgHtml(costVal),
+      '<b>Зоны рутины и потерь:</b> ' + escapeTgHtml(problemsList),
+      '<b>Описание задачи / проблемы:</b> ' + escapeTgHtml(problemDesc),
+      '<b>Что пробовали ранее:</b> ' + escapeTgHtml(triedVal),
       '<b>Готовность к 20-мин созвону:</b> ' + (payload.callConsent ? 'Да (согласен на разбор)' : 'Нет (только за бонусом)'),
-      '<b>ID анкеты:</b> ' + record.id,
+      '<b>ID анкеты:</b> ' + escapeTgHtml(record.id),
       '<b>Дата отправки:</b> ' + new Date().toLocaleString('ru-RU')
     ];
 
-    fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: adminChatId,
-        text: lines.join('\n'),
-        parse_mode: 'HTML'
-      })
-    }).then(res => res.json()).then(resData => {
-      console.log('Telegram lead alert status:', resData.ok ? 'Sent successfully' : resData);
-    }).catch(err => {
-      console.error('Telegram lead alert fetch failed:', err);
+    sendToWebhook({
+      type: 'Опрос CustDev',
+      page: window.location.pathname.split('/').pop() || 'index.html',
+      contact: payload.contact || 'Не указан',
+      summary: `Оборот: ${revenueVal} | Потери: ${costVal} | Зоны: ${problemsList} | Боль: ${problemDesc} | Созвон: ${payload.callConsent ? 'Да' : 'Нет'}`,
+      telegramText: lines.join('\n')
     });
   } catch (err) {
     console.error('Dispatch error:', err);
@@ -804,7 +816,7 @@ window.getPxlSurveyResponses = function() {
 
 // Viral Link Sharing & Deep-Linking to Survey
 function shareSurveyLink(btn) {
-  let url = 'https://pxlstudio.ru/#survey';
+  let url = 'https://pxl-studio.ru/#survey';
   try {
     if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
       const cleanPath = window.location.pathname.replace(/\/index\.html$/, '');
@@ -1124,7 +1136,13 @@ function initCookieConsent() {
 }
 
 // 7. Comprehensive Mobile Navigation System (Hamburger Drawer)
+let _pxlLastMenuToggleTs = 0;
+
 function toggleMobileMenu() {
+  const now = Date.now();
+  if (now - _pxlLastMenuToggleTs < 120) return;
+  _pxlLastMenuToggleTs = now;
+
   const menu = document.getElementById('pxl-mobile-menu');
   const btn = document.getElementById('pxl-mobile-menu-btn');
   if (!menu || !btn) return;
@@ -1158,17 +1176,16 @@ function initMobileNavigation() {
   const header = document.querySelector('header');
   if (!header) return;
 
-  header.classList.add('relative');
-
   const actionsContainer = header.querySelector('.flex.items-center.gap-3');
   if (!actionsContainer) return;
 
   // 1. Create Hamburger Button if not present
   if (!document.getElementById('pxl-mobile-menu-btn')) {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.id = 'pxl-mobile-menu-btn';
     btn.className = 'md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-full border border-slate-300 dark:border-white/[0.1] bg-slate-100 dark:bg-white/[0.04] text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-all p-2 focus:outline-none cursor-pointer';
-    btn.setAttribute('aria-label', 'РњРµРЅСЋ РЅР°РІРёРіР°С†РёРё');
+    btn.setAttribute('aria-label', 'Меню навигации');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = `
       <span class="pxl-hamburger-line"></span>
@@ -1176,13 +1193,14 @@ function initMobileNavigation() {
       <span class="pxl-hamburger-line"></span>
     `;
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       toggleMobileMenu();
     });
     actionsContainer.appendChild(btn);
   }
 
-  // 2. Create Mobile Drawer Overlay if not present
+  // 2. Create Mobile Drawer Overlay in document.body (avoids sticky/backdrop-blur clipping)
   if (!document.getElementById('pxl-mobile-menu')) {
     const menu = document.createElement('div');
     menu.id = 'pxl-mobile-menu';
@@ -1216,11 +1234,11 @@ function initMobileNavigation() {
         ${linksHtml}
         <div class="my-3 border-t border-slate-200 dark:border-white/[0.08]"></div>
         <div class="flex flex-col gap-2 pt-1">
-          <button onclick="closeMobileMenu(); openModal();" class="w-full py-3 rounded-xl bg-[#0038ff] hover:bg-blue-700 text-white font-semibold text-xs transition-all shadow-md text-center flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onclick="closeMobileMenu(); openModal();" class="w-full py-3 rounded-xl bg-[#0038ff] hover:bg-blue-700 text-white font-semibold text-xs transition-all shadow-md text-center flex items-center justify-center gap-2 cursor-pointer">
             <span>Обсудить запуск и смету</span>
             <span>→</span>
           </button>
-          <button onclick="closeMobileMenu(); openCustdevModal();" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-800 dark:text-white border border-slate-200 dark:border-white/[0.1] text-xs font-medium transition-all text-center flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onclick="closeMobileMenu(); openCustdevModal();" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-800 dark:text-white border border-slate-200 dark:border-white/[0.1] text-xs font-medium transition-all text-center flex items-center justify-center gap-2 cursor-pointer">
             <span>Опрос селлеров (бонус в боте)</span>
             <span>↗</span>
           </button>
@@ -1228,31 +1246,32 @@ function initMobileNavigation() {
       </div>
     `;
 
-    header.appendChild(menu);
+    document.body.appendChild(menu);
   }
 
-  // Close on click outside
-  document.addEventListener('click', (e) => {
-    const menu = document.getElementById('pxl-mobile-menu');
-    const btn = document.getElementById('pxl-mobile-menu-btn');
-    if (menu && menu.classList.contains('open')) {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+  // Close on click outside (guard against double-init)
+  if (!window._pxlMobileNavBound) {
+    window._pxlMobileNavBound = true;
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('pxl-mobile-menu');
+      const btn = document.getElementById('pxl-mobile-menu-btn');
+      if (!menu || !btn || !menu.classList.contains('open')) return;
+      if (e.target && e.target.closest && (e.target.closest('#pxl-mobile-menu-btn') || e.target.closest('#pxl-mobile-menu'))) {
+        return;
+      }
+      closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
         closeMobileMenu();
       }
-    }
-  });
-
-  // Close on ESC
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMobileMenu();
-  });
-
-  // Auto-close when resizing to desktop
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
-      closeMobileMenu();
-    }
-  });
+    });
+  }
 }
 
 // Bulletproof DOM ready helper (works in file:/// and http/https)
